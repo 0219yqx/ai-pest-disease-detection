@@ -9,7 +9,15 @@ import os
 import threading
 from pathlib import Path
 
+# 0.57 was the packaged operating point (val acc ≈ 0.99 on close-up leaves vs
+# non-plants). Live checks in the gate rollout scored food/person/bus at 0.0 and
+# a random non-plant at 0.0003. Using 0.57 as a hard cutoff later rejected field
+# and multi-leaf shots that were not in that near-zero cluster.
+# Hard-reject only below PLANT_GATE_HARD_REJECT (default 0.02, about 60×
+# the highest recorded non-plant). Scores between that floor and 0.57 continue
+# into YOLO, where other_class / low_confidence can still reject.
 PLANT_GATE_THRESHOLD = float(os.getenv("PLANT_GATE_THRESHOLD", "0.57"))
+PLANT_GATE_HARD_REJECT = float(os.getenv("PLANT_GATE_HARD_REJECT", "0.02"))
 PLANT_GATE_ENABLED = os.getenv("PLANT_GATE_ENABLED", "1") != "0"
 
 _ASSET_DIR = Path(__file__).resolve().parent / "plant_gate_assets"
@@ -25,6 +33,7 @@ class PlantGate:
         self.ok = False
         self._lock = threading.Lock()
         self.threshold = PLANT_GATE_THRESHOLD
+        self.hard_reject = PLANT_GATE_HARD_REJECT
         self.model = None
         self.preprocess = None
         self.torch = None
@@ -47,6 +56,8 @@ class PlantGate:
             if "PLANT_GATE_THRESHOLD" in os.environ:
                 thr = PLANT_GATE_THRESHOLD
             self.threshold = thr
+            if self.hard_reject > self.threshold:
+                self.hard_reject = self.threshold
 
             model = models.mobilenet_v3_small(weights=None)
             model.classifier[3] = nn.Linear(model.classifier[3].in_features, 2)
@@ -69,8 +80,8 @@ class PlantGate:
             )
             self.ok = True
             print(
-                f"[PlantGate] MobileNetV3-Small loaded thr={self.threshold} "
-                f"val_acc={ckpt.get('val_acc')}"
+                f"[PlantGate] MobileNetV3-Small loaded confident>={self.threshold} "
+                f"hard_reject<{self.hard_reject} val_acc={ckpt.get('val_acc')}"
             )
         except Exception as e:
             print(f"[PlantGate] 加载失败，门控关闭: {e}")
@@ -87,6 +98,32 @@ class PlantGate:
             logits = self.model(img)
             prob = torch.softmax(logits, dim=1)[0, 1]
         return float(prob)
+
+
+def plant_gate_action(score, hard_reject=None, confident=None):
+    """Decide how a plant-gate score is used.
+
+    ``skip`` — gate unavailable.
+    ``not_plant`` — score is in the recorded non-plant cluster; hard reject.
+    ``borderline`` — below the old 0.57 confident line but above the hard floor;
+    caller should run YOLO instead of returning not_plant.
+    ``pass`` — score is at least the confident threshold.
+    """
+    if score is None:
+        return "skip"
+    try:
+        value = float(score)
+    except (TypeError, ValueError):
+        return "skip"
+    hard = PLANT_GATE_HARD_REJECT if hard_reject is None else float(hard_reject)
+    sure = PLANT_GATE_THRESHOLD if confident is None else float(confident)
+    if hard > sure:
+        hard = sure
+    if value < hard:
+        return "not_plant"
+    if value < sure:
+        return "borderline"
+    return "pass"
 
 
 _gate = None

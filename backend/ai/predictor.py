@@ -1,9 +1,14 @@
 import os, sys, json, numpy as np
 LOW_CONF_THRESHOLD = float(os.getenv('LOW_CONF_THRESHOLD', '0.5'))
-NOT_PLANT_MSG = '未检测到植物叶片或病虫害，请上传作物叶片或病斑特写'
-LOW_CONF_MSG = '置信度较低，可能不是病虫害相关图片，请换一张叶片或病斑特写再试'
 from pathlib import Path
 from config import settings
+from ai.other_class import (
+    class_pair_report,
+    format_class_pair_log,
+    other_class_reject_result,
+    raw_model_name,
+)
+from ai.reject_copy import reject_text
 
 def _load_class_names():
     """从 models/class_names.json 加载类别映射（前后端单一来源）。
@@ -35,31 +40,50 @@ class Predictor:
                 print(f"[Predictor] YOLO加载失败: {e}")
         else:
             print(f"[Predictor] 模型不存在: {mf}")
+        if self._model is not None:
+            report = class_pair_report(getattr(self._model, "names", None), MODEL_CLASSES)
+            print(format_class_pair_log(report))
 
-    def _resolve_name(self, idx):
-        """模型索引 -> 中文名（class_N -> 中文映射）"""
-        model_names = getattr(self._model, "names", None) or {}
-        raw = model_names.get(idx, f"class_{idx}") if isinstance(model_names, dict) else str(idx)
-        if isinstance(raw, str) and raw.startswith("class_"):
+    def _resolve_name(self, idx, paired=False):
+        """模型索引 -> 展示名。
+
+        class_N 权重按文件名里的编号查 class_names.json（64 类模型的 YOLO
+        下标不等于 class_N 编号）。v3 的文件夹名按下标与 json 对齐，且只有
+        best.pt 与 class_names.json 成对时才采用 json 展示名。
+        """
+        raw = raw_model_name(getattr(self._model, "names", None), idx)
+        if raw.startswith("class_"):
             try:
-                cid = int(raw.replace("class_", ""))
+                cid = int(raw.replace("class_", "", 1))
                 return MODEL_CLASSES.get(cid, raw)
             except ValueError:
                 return raw
-        return raw if isinstance(raw, str) else str(raw)
+        if paired:
+            try:
+                mapped = MODEL_CLASSES.get(int(idx))
+            except (TypeError, ValueError):
+                mapped = None
+            if isinstance(mapped, str) and mapped.strip():
+                return mapped
+        return raw
 
     def predict(self, image_path):
         if self._model is None:
             return {"disease":"模型未加载","confidence":0,"crop":"","symptoms":"","treatment":"请先训练模型","source":"error"}
         
         try:
-            # 0. 植物门控：轻量 MobileNet 二分类，拦截食物/人物/物品等无关图
-            from ai.plant_gate import get_gate
+            # 0. 植物门控：只硬拒识接近 0 的非植物；介于硬阈值和 0.57 之间交给 YOLO
+            from ai.plant_gate import get_gate, plant_gate_action
             gate = get_gate()
             plant_score = gate.score(image_path)
-            thr = getattr(gate, "threshold", 0.57)
-            if plant_score is not None and plant_score < thr:
-                return {"disease":"非农作物","confidence":0,"crop":"","symptoms":"未检测到植物叶片或病虫害","treatment":"请上传作物叶片或病斑特写","source":"rejected","is_confident":False,"low_confidence":True,"message":NOT_PLANT_MSG,"class_id":-1,"reason":"not_plant","plant_score":round(plant_score,4)}
+            gate_action = plant_gate_action(
+                plant_score,
+                hard_reject=getattr(gate, "hard_reject", None),
+                confident=getattr(gate, "threshold", None),
+            )
+            if gate_action == "not_plant":
+                text = reject_text("not_plant")
+                return {"disease":"非农作物","confidence":0,"crop":"","symptoms":text["title"],"treatment":text["message"],"source":"rejected","is_confident":False,"low_confidence":True,"message":text["full"],"title":text["title"],"class_id":-1,"reason":"not_plant","plant_score":round(float(plant_score),4),"plant_gate":"not_plant"}
             results = self._model(image_path)
             if not results or len(results) == 0:
                 return {"disease":"识别失败","confidence":0,"crop":"","symptoms":"","treatment":"请重试","source":"error"}
@@ -69,11 +93,27 @@ class Predictor:
             if probs is None:
                 return {"disease":"识别失败","confidence":0,"crop":"","symptoms":"","treatment":"请重试","source":"error"}
             
-            top1_idx = probs.top1
+            top1_idx = int(probs.top1)
             top1_conf = float(probs.top1conf)
-            name = self._resolve_name(top1_idx)
+            model_names = getattr(self._model, "names", None)
+            pair = class_pair_report(model_names, MODEL_CLASSES)
+            raw_name = raw_model_name(model_names, top1_idx)
+            name = self._resolve_name(top1_idx, paired=pair["paired"])
 
-            # ===== 非农作物图片过滤（四层检测）=====
+            # 植物门控之后、成功病害结果之前：v3（67 类）和 v4（74 类）的
+            # other / 「非植物/无关图片」（字母序 index 1）不能当成病名返回。
+            other_reject = other_class_reject_result(
+                top1_idx,
+                top1_conf,
+                raw_name,
+                name,
+                MODEL_CLASSES,
+                pair["model_nc"],
+            )
+            if other_reject:
+                return other_reject
+
+            # ===== 非农作物图片过滤（低置信度 / 分差 / 熵，门控与 other 类之后）=====
             # 获取所有类的概率值
             all_probs = probs.data.cpu().numpy() if hasattr(probs.data, 'cpu') else np.array(probs.data)
             top5conf_list = probs.top5conf
@@ -89,21 +129,25 @@ class Predictor:
             # 1. 绝对置信度过低：任何低于 0.35 的预测都不可信
             #    真实农作物即使患病也通常在 0.5 以上
             if top1_conf < LOW_CONF_THRESHOLD:
-                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":"上传的图片不是农作物或不在识别范围内","treatment":"请上传农作物叶片、果实或茎干的清晰照片","source":"rejected","is_confident":False,"low_confidence":True,"message":LOW_CONF_MSG,"class_id":-1,"reason":"low_confidence"}
+                text = reject_text("low_confidence")
+                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":text["title"],"treatment":text["message"],"source":"rejected","is_confident":False,"low_confidence":True,"message":text["full"],"title":text["title"],"class_id":-1,"reason":"low_confidence"}
             
             # 2. 置信度差距检测：top1 和 top2 差异太小说明模型在犹豫
             #    阈值放宽到 0.35 配合 top1<0.6，能覆盖纯色图等低信息图片
             if conf_gap < 0.35 and top1_conf < 0.6:
-                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":"图片特征模糊，模型无法确定是否是农作物病虫害","treatment":"请上传清晰的农作物叶片、果实或茎干照片，确保主体突出","source":"rejected","is_confident":False,"low_confidence":True,"message":LOW_CONF_MSG,"class_id":-1,"conf_gap":round(conf_gap,4),"reason":"small_gap"}
+                text = reject_text("small_gap")
+                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":text["title"],"treatment":text["message"],"source":"rejected","is_confident":False,"low_confidence":True,"message":text["full"],"title":text["title"],"class_id":-1,"conf_gap":round(conf_gap,4),"reason":"small_gap"}
             
             # 3. 信息熵检测：概率分布平坦说明模型不认识这个物体
             if norm_entropy > 0.80 and top1_conf < 0.5:
-                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":"上传的图片不在训练数据范围内，无法识别","treatment":"请上传训练数据中包含的农作物照片（水稻、小麦、玉米、番茄等）","source":"rejected","is_confident":False,"low_confidence":True,"message":LOW_CONF_MSG,"class_id":-1,"entropy":round(norm_entropy,4),"reason":"high_entropy"}
+                text = reject_text("high_entropy")
+                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":text["title"],"treatment":text["message"],"source":"rejected","is_confident":False,"low_confidence":True,"message":text["full"],"title":text["title"],"class_id":-1,"entropy":round(norm_entropy,4),"reason":"high_entropy"}
             
             # 4. top1 与 top3 平均差距检测：如果 top1 仅略高于后续几个，也是不确定信号
             top3_avg_conf = float(sum(top5conf_list[i] for i in range(min(3, len(top5conf_list)))) / min(3, len(top5conf_list)))
             if top1_conf - top3_avg_conf < 0.2 and top1_conf < 0.5:
-                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":"图片特征不明确，无法确认是否为农作物病虫害","treatment":"请拍摄农作物患病部位特写，确保光线充足、主体清晰","source":"rejected","is_confident":False,"low_confidence":True,"message":LOW_CONF_MSG,"class_id":-1,"reason":"flat_distribution"}
+                text = reject_text("flat_distribution")
+                return {"disease":"非农作物","confidence":round(top1_conf,4),"crop":"","symptoms":text["title"],"treatment":text["message"],"source":"rejected","is_confident":False,"low_confidence":True,"message":text["full"],"title":text["title"],"class_id":-1,"reason":"flat_distribution"}
             
             top5_idx = [int(probs.top5[i]) for i in range(min(5, len(probs.top5)))]
             top5_conf = [float(top5conf_list[i]) for i in range(min(5, len(top5conf_list)))]

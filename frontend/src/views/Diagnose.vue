@@ -99,9 +99,11 @@
         <div v-if="result && !loading" class="result-content animate-scale-in">
           <!-- 拒识 / 低置信度提示 -->
           <div v-if="result.low_confidence || result.source === 'rejected'" class="reject-notice">
-            <div class="rn-title">{{ result.reason === 'not_plant' ? '未识别到作物' : '结果不可靠' }}</div>
-            <div class="rn-msg">{{ result.message || '置信度较低，可能不是病虫害相关图片，请换一张叶片或病斑特写再试' }}</div>
+            <div class="rn-title">{{ rejectNoticeTitle }}</div>
+            <div class="rn-msg">{{ rejectNoticeMessage }}</div>
+            <div v-if="result.confidence" class="rn-msg">本次模型置信度 {{ ((result.confidence || 0) * 100).toFixed(1) }}%</div>
           </div>
+          <template v-if="!isRejected">
           <!-- 主结果 Banner -->
           <div class="result-banner" :style="{'--accent': accentColor}">
             <div class="rb-top">
@@ -220,9 +222,10 @@
             </div>
           </div>
 
+          </template>
           <!-- 操作 -->
           <div class="result-actions">
-            <button class="btn btn-outline" @click="goConsult">
+            <button v-if="!isRejected" class="btn btn-outline" @click="goConsult">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               咨询 AI 专家
             </button>
@@ -241,6 +244,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { PEST_KNOWLEDGE, CROP_COLOR_MAP, MODEL_CLASSES } from '../data/knowledgeData.js'
+import { rejectCopy } from '../data/rejectCopy.js'
 
 const router = useRouter()
 
@@ -316,6 +320,14 @@ const sourceLabel = computed(() => {
   if (result.value.source === 'error') return '模型异常'
   return '后端返回'
 })
+const isRejected = computed(() => {
+  const current = result.value
+  if (!current) return false
+  return current.source === 'rejected' || !!current.low_confidence
+})
+const activeRejectCopy = computed(() => rejectCopy(result.value?.reason, result.value?.message))
+const rejectNoticeTitle = computed(() => activeRejectCopy.value.title)
+const rejectNoticeMessage = computed(() => activeRejectCopy.value.message)
 
 // 置信度等级（仅表示模型对该结果的把握程度，非病害严重程度）
 const confidenceLevel = computed(() => {
@@ -331,8 +343,9 @@ const confidenceLabel = computed(() => {
 })
 const confidenceAdvice = computed(() => {
   if (!result.value) return { title: '--', action: '--' }
-  if (result.value.source === 'rejected') {
-    return { title: '非识别范围', action: result.value.message || '请重新上传清晰的作物叶片、果实或茎秆照片' }
+  if (result.value.source === 'rejected' || result.value.low_confidence) {
+    const copy = rejectCopy(result.value.reason, result.value.message)
+    return { title: copy.title, action: copy.message }
   }
   if (confidenceLevel.value === 'high') {
     return { title: '模型可信度高', action: '建议结合田间症状和发生时期确认后用药' }
