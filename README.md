@@ -34,9 +34,11 @@ python main.py   # 启动于 http://localhost:8000 ，接口文档 /docs
 | `AMAP_KEY` / `AMAP_SECRET` | 高德地图 Key（需在控制台配置域名白名单） | 空 |
 | `MODEL_PATH` | 模型路径。必须与下面的类别映射是同一次训练的产物 | `../models/best.pt` |
 | `CLASS_NAMES_PATH` | 类别映射（前后端共用）。必须与 `best.pt` 成对部署 | `../models/class_names.json` |
-| `OTHER_CLASS_INDEX` | v3 拒识类的 YOLO 下标 | `1` |
-| `OTHER_CLASS_MODEL_NC` | 达到该类别数时，上一项下标即使标签没更新也拒识。`0` 关闭这条捷径 | `67` |
+| `OTHER_CLASS_INDEX` | 拒识类的 YOLO 下标（v3 / v4 都是 1） | `1` |
+| `OTHER_CLASS_MODEL_NC` | 额外计入「按下标拒识」的类别数，逗号分隔。内置已含 67 和 74。`0` 关闭这条捷径 | 空（使用 67,74） |
 | `OTHER_CLASS_FORCE_INDEX` | 设为 `1` 时，无论类别数，该下标的 top-1 都拒识 | `0` |
+| `PLANT_GATE_THRESHOLD` | 植物分数达到该值视为明确植物，直接进入 YOLO | `0.57` |
+| `PLANT_GATE_HARD_REJECT` | 低于该值才直接判「不是植物叶片」。介于它和 `PLANT_GATE_THRESHOLD` 之间的田间/多叶照片交给 YOLO，不再一律写成非农作物 | `0.02` |
 | `MAX_UPLOAD_MB` | 上传图片大小上限 | 10 |
 | `HOST` / `PORT` | 监听地址/端口 | `0.0.0.0` / `8000` |
 | `CORS_ORIGINS` | 允许的前端来源，逗号分隔 | `http://localhost:5173,http://127.0.0.1:5173` |
@@ -81,21 +83,29 @@ npm run dev      # http://localhost:5173 （/api 自动代理到后端 8000）
 - `best.pt` 和 `class_names.json` 必须成对加载。服务启动时会核对类别数：`class_N` 按文件名编号对齐，v3 的文件夹名按下标对齐。只换其中一个，病名会错位。
 - `predictor.py` 返回 `top5_list`（真实 Top5 类别名+置信度），前端"其他候选病害"展示的就是模型真实输出，而非伪造数据。
 
-### v3 部署（67 类，index 1 是拒识类）
+### v4 部署（74 类，index 1 仍是拒识类）
 
-本地 v3 权重不进 git。上线时同时替换这两份文件：
+先在本地把整条识别链路跑通，再换线上权重。不要只换其中一个文件。v3（67 类）同样适用。
 
-1. `models/best.pt` — YOLOv8-cls，**67 类**
-2. `models/class_names.json` — 与该次训练文件夹顺序一致的 67 条映射
+1. `models/best.pt` — 与本次训练对应的 YOLOv8-cls。v4 是 **74 类**（小麦类 + `other`），v3 是 **67 类**
+2. `models/class_names.json` — **同一次训练**导出的映射。按文件夹名字母序，`other` 在 **YOLO index 1**，展示名是 **「非植物/无关图片」**
 
-按文件夹名字母序，`other` 在 **YOLO index 1**，展示名是 **「非植物/无关图片」**。诊断接口在 MobileNet 植物门控之后、把结果当成病害返回之前，遇到下列 top-1 会返回与 `not_plant` / `low_confidence` 相同的拒识结构（`source=rejected`，`reason=other_class`，并带 `message`，前端拒识提示会显示「未识别到作物」）：
+诊断接口在 MobileNet 植物门控之后、把结果当成病害返回之前，遇到下列 top-1 会拒识，`reason=other_class`（文案是「暂无法识别这类图片」，不是「未识别到作物」）：
 
 - 类别名是 `other`、`非植物/无关图片`，或「其他 / 非植物 / 无关图片 / non-plant」等写法
-- 或者当前权重是 67 类且 top-1 就是 index 1（即使 json 还是旧病名）
+- 或者当前权重是 67 或 74 类且 top-1 就是 index 1（即使 json 还是旧病名）
 
-MobileNet 植物门控和低置信度 / 分差 / 熵启发式都保留。不要在这台 1.6GB 机器上加载 CLIP。
+几种拒识的 `reason` 保持分开，前端按它显示不同标题：
 
-注意：部分普通花园照片会被 v3 误判成 `other` 而拒识，这是模型行为，不是门控被关掉。64 类旧权重不会仅因为 index 1 被拒识。
+| reason | 用户看到的标题 |
+|---|---|
+| `not_plant` | 这张图看起来不是植物叶片 |
+| `other_class` | 暂无法识别这类图片 |
+| `low_confidence` / `small_gap` / `high_entropy` / `flat_distribution` | 把握不够 |
+
+植物门控仍在，但不把 0.57 当作硬门槛。上线记录里食物/人/车的植物分是 0.0，随机非植物是 0.0003；默认只在分数 **低于 0.02** 时直接 `not_plant`。0.02 到 0.57 之间交给 YOLO。不要加载 CLIP。
+
+64 类旧权重不会仅因为 index 1 被拒识（那是樱桃白粉病）。部分普通花园照片仍可能被模型判成 `other`。
 
 ## ⚠️ 已知问题：训练标签需要校正（重要）
 
@@ -127,7 +137,8 @@ python training/train_yolov8.py --data D:/你的数据集目录/cleaned \
     --model yolov8s-cls.pt --imgsz 384 --epochs 100 --batch 32 --device 0
 
 # 3) 把同一次训练的 best.pt 与 class_names.json 成对复制到仓库 models/
-#    v3 若含 other 类：字母序 index 1，展示名写成「非植物/无关图片」
+#    v3（67 类）/ v4（74 类）若含 other：字母序 index 1，展示名写成「非植物/无关图片」
+#    本地整条链路核对通过后再部署，且 best.pt 与 class_names.json 必须同一次训练
 #    Windows 一条龙：直接运行 training/train.bat（含激活环境、训练、部署回仓库）
 ```
 

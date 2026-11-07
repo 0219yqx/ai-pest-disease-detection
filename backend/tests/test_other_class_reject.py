@@ -106,6 +106,37 @@ class OtherClassDecisionTest(unittest.TestCase):
         self.assertTrue(is_other_class(40, "other", "小麦锈病", {40: "小麦锈病"}, 67))
         self.assertFalse(is_other_class(0, "class_0", "樱桃健康", {0: "樱桃健康"}, 67))
 
+    def test_v4_74_class_index_1_rejects_even_if_json_is_stale(self):
+        self.assertTrue(is_other_class(1, "class_1", "樱桃白粉病", {1: "樱桃白粉病"}, 74))
+        self.assertTrue(is_other_class(1, "other", "非植物/无关图片", {1: "非植物/无关图片"}, 74))
+        self.assertFalse(is_other_class(0, "小麦白粉病", "小麦白粉病", {0: "小麦白粉病"}, 74))
+
+    def test_unlisted_head_size_does_not_reject_index_1_by_count(self):
+        self.assertFalse(is_other_class(1, "class_1", "樱桃白粉病", {1: "樱桃白粉病"}, 80))
+
+    def test_count_shortcut_can_be_disabled_without_losing_name_match(self):
+        previous = os.environ.get("OTHER_CLASS_MODEL_NC")
+        os.environ["OTHER_CLASS_MODEL_NC"] = "0"
+        try:
+            self.assertFalse(is_other_class(1, "class_1", "樱桃白粉病", {1: "樱桃白粉病"}, 74))
+            self.assertTrue(is_other_class(1, "other", "非植物/无关图片", None, 74))
+        finally:
+            if previous is None:
+                os.environ.pop("OTHER_CLASS_MODEL_NC", None)
+            else:
+                os.environ["OTHER_CLASS_MODEL_NC"] = previous
+
+    def test_legacy_env_67_still_includes_v4(self):
+        previous = os.environ.get("OTHER_CLASS_MODEL_NC")
+        os.environ["OTHER_CLASS_MODEL_NC"] = "67"
+        try:
+            self.assertTrue(is_other_class(1, "class_1", "樱桃白粉病", {1: "樱桃白粉病"}, 74))
+        finally:
+            if previous is None:
+                os.environ.pop("OTHER_CLASS_MODEL_NC", None)
+            else:
+                os.environ["OTHER_CLASS_MODEL_NC"] = previous
+
 
 class OtherClassPayloadTest(unittest.TestCase):
     def test_reject_shape_matches_existing_gate(self):
@@ -117,7 +148,9 @@ class OtherClassPayloadTest(unittest.TestCase):
         self.assertEqual(payload["class_id"], -1)
         self.assertFalse(payload["is_confident"])
         self.assertTrue(payload["low_confidence"])
-        self.assertIn("非植物", payload["message"])
+        self.assertEqual(payload["message"], "暂无法识别这类图片，请上传常见作物叶片")
+        self.assertEqual(payload["title"], "暂无法识别这类图片")
+        self.assertNotIn("未识别到作物", payload["message"])
         self.assertEqual(payload["model_confidence"], 0.998)
         self.assertEqual(payload["other_class_index"], 1)
 
@@ -135,7 +168,7 @@ class ClassPairTest(unittest.TestCase):
         report = class_pair_report(names, MODEL_CLASSES)
         self.assertEqual(report["model_nc"], 64)
         self.assertTrue(report["paired"], report["warnings"])
-        self.assertFalse(report["v3_other_index_armed"])
+        self.assertFalse(report["other_index_armed"])
         self.assertEqual(names[1], "class_1")
 
     def test_v3_pair_requires_both_files(self):
@@ -145,7 +178,7 @@ class ClassPairTest(unittest.TestCase):
         fresh[1] = "非植物/无关图片"
         paired = class_pair_report(names, fresh)
         self.assertTrue(paired["paired"], paired["warnings"])
-        self.assertTrue(paired["v3_other_index_armed"])
+        self.assertTrue(paired["other_index_armed"])
         self.assertEqual(paired["other_indices"], [1])
 
         stale = class_pair_report(names, MODEL_CLASSES)
@@ -182,8 +215,9 @@ class PredictorOtherClassTest(unittest.TestCase):
         result = predictor.predict("leaf.jpg")
         self.assertEqual(result["source"], "rejected")
         self.assertEqual(result["reason"], "low_confidence")
+        self.assertEqual(result["message"], "把握不够，请换一张更清晰、背景更干净的近距离叶片图")
+        self.assertNotEqual(result["message"], "这张图看起来不是植物叶片，请对准单片叶子重拍")
         self.assertTrue(result["low_confidence"])
-        self.assertTrue(result["message"])
 
     def test_paired_v3_map_is_the_display_name_for_real_classes(self):
         names = {i: f"folder_{i}" for i in range(67)}
@@ -203,6 +237,16 @@ class PredictorOtherClassTest(unittest.TestCase):
         self.assertEqual(rejected["source"], "rejected")
         self.assertEqual(rejected["reason"], "other_class")
         self.assertEqual(rejected["other_class_name"], "非植物/无关图片")
+
+    def test_v4_74_class_stale_index_1_is_rejected(self):
+        names = {i: f"class_{i}" for i in range(74)}
+        rejected = _predictor(names, _probs(1, 0.99, 74)).predict("other.jpg")
+        disease = _predictor(names, _probs(0, 0.94, 74)).predict("leaf.jpg")
+        self.assertEqual(rejected["reason"], "other_class")
+        self.assertEqual(rejected["source"], "rejected")
+        self.assertEqual(rejected["message"], "暂无法识别这类图片，请上传常见作物叶片")
+        self.assertEqual(disease["source"], "yolov8")
+        self.assertEqual(disease["disease"], "樱桃健康")
 
     def test_plant_gate_still_runs_before_yolo(self):
         import ai.plant_gate as plant_gate

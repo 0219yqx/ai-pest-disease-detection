@@ -1,14 +1,14 @@
-"""YOLOv8-cls v3 dedicated non-plant class.
+"""YOLOv8-cls dedicated non-plant class (v3 and v4).
 
-v3 has 67 classes. Alphabetical training folders put the folder ``other`` at
-YOLO index 1. The matching ``models/class_names.json`` entry is the display
-name 「非植物/无关图片」. ``best.pt`` and ``class_names.json`` must be deployed
-together; the weights file stays out of git.
+Alphabetical training folders put ``other`` at YOLO index 1. The paired
+``models/class_names.json`` display name is 「非植物/无关图片」. v3 has 67
+classes; v4 (wheat + other) has 74. ``best.pt`` and ``class_names.json`` from
+the same run must be deployed together. Weights stay out of git.
 
 Index 1 is not a universal reject. The 64-class checkpoint in this repo stores
 ``class_1`` (樱桃白粉病) at YOLO index 1. That index is rejected only when the
-label is an other/non-plant name, when the loaded head has 67 classes
-(v3 contract, even if the json was not updated), or when
+label is an other/non-plant name, when the loaded head size is one of the
+known other-heads (67 or 74, even if the json was not updated), or when
 ``OTHER_CLASS_FORCE_INDEX=1``.
 """
 from __future__ import annotations
@@ -17,7 +17,11 @@ import os
 import re
 from collections.abc import Mapping, Sequence
 
-OTHER_CLASS_MSG = "未检测到植物叶片或病虫害（判定为非植物/无关图片），请上传作物叶片或病斑特写"
+from ai.reject_copy import reject_text
+
+OTHER_CLASS_MSG = reject_text("other_class")["full"]
+# v3 = 67, v4 wheat+other = 74. Both put `other` at alphabetical index 1.
+_BUILTIN_OTHER_HEADS = (67, 74)
 
 # Normalized with casefold and with spaces / underscores / hyphens removed.
 _EXACT_LABELS = {
@@ -46,15 +50,29 @@ def other_class_index() -> int:
     return _env_int("OTHER_CLASS_INDEX", 1)
 
 
-def v3_num_classes():
-    """Class count that arms the index shortcut. ``0`` / ``off`` disables it."""
-    raw = os.getenv("OTHER_CLASS_MODEL_NC", "67").strip()
-    if raw.lower() in {"", "0", "none", "off", "false"}:
-        return None
-    try:
-        return int(raw)
-    except ValueError:
-        return 67
+def other_class_model_counts():
+    """Head sizes whose index ``OTHER_CLASS_INDEX`` is the other class.
+
+    Built-in sizes are 67 (v3) and 74 (v4). ``OTHER_CLASS_MODEL_NC`` adds
+    more comma-separated sizes. ``0`` / ``off`` disables the index shortcut
+    (name matching still applies). A leftover env value of ``67`` does not
+    drop 74.
+    """
+    raw = os.getenv("OTHER_CLASS_MODEL_NC", "").strip()
+    if raw.lower() in {"0", "none", "off", "false"}:
+        return set()
+    counts = set(_BUILTIN_OTHER_HEADS)
+    if not raw:
+        return counts
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            counts.add(int(part))
+        except ValueError:
+            continue
+    return counts
 
 
 def _env_int(name: str, default: int) -> int:
@@ -155,11 +173,10 @@ def is_other_class(class_index, raw_name="", display_name="", class_map=None, mo
         return False
     if _force_index():
         return True
-    target = v3_num_classes()
-    if target is None or model_nc is None:
+    if model_nc is None:
         return False
     try:
-        return int(model_nc) == int(target)
+        return int(model_nc) in other_class_model_counts()
     except (TypeError, ValueError):
         return False
 
@@ -177,16 +194,18 @@ def other_class_reject_result(class_index, confidence, raw_name="", display_name
     except (TypeError, ValueError):
         idx = -1
     shown = display_name or raw_name or ""
+    text = reject_text("other_class")
     return {
         "disease": "非农作物",
         "confidence": 0,
         "crop": "",
-        "symptoms": "未检测到植物叶片或病虫害",
-        "treatment": "请上传作物叶片或病斑特写",
+        "symptoms": text["title"],
+        "treatment": text["message"],
         "source": "rejected",
         "is_confident": False,
         "low_confidence": True,
-        "message": OTHER_CLASS_MSG,
+        "message": text["full"],
+        "title": text["title"],
         "class_id": -1,
         "reason": "other_class",
         "model_confidence": conf,
@@ -224,16 +243,15 @@ def class_pair_report(model_names, class_map) -> dict:
         suffix = "..." if len(missing) > 6 else ""
         warnings.append(
             "class_names.json 缺少 %d 个模型类别（YOLO 下标 %s%s）。"
-            "部署 v3 时必须同时替换 models/best.pt 与 models/class_names.json，不能只换权重。"
+            "部署 v3（67 类）或 v4（74 类）时必须同时替换 models/best.pt 与 models/class_names.json，不能只换权重。"
             % (len(missing), preview, suffix)
         )
     if nc and mapping and len(mapping) != nc:
         warnings.append(
             "类别数不一致: best.pt=%d, class_names.json=%d。"
-            "v3 是 67 类，index %d 为拒识类 other / 「非植物/无关图片」，两个文件必须成对部署。"
+            "v3 是 67 类、v4 是 74 类，index %d 均为拒识类 other / 「非植物/无关图片」，两个文件必须成对部署。"
             % (nc, len(mapping), other_class_index())
         )
-    target = v3_num_classes()
     return {
         "model_nc": nc,
         "map_count": len(mapping),
@@ -241,7 +259,7 @@ def class_pair_report(model_names, class_map) -> dict:
         "other_indices": other_indices,
         "warnings": warnings,
         "paired": not warnings,
-        "v3_other_index_armed": bool(target is not None and nc == target),
+        "other_index_armed": nc in other_class_model_counts(),
     }
 
 
@@ -251,18 +269,19 @@ def format_class_pair_log(report: dict) -> str:
         return "[Predictor] 权重与类别映射未成对: " + " ".join(report["warnings"])
     if not nc:
         return "[Predictor] 未加载分类权重，跳过 best.pt / class_names.json 成对检查"
-    if report.get("v3_other_index_armed"):
+    heads = ", ".join(str(n) for n in sorted(other_class_model_counts())) or "已关闭"
+    if report.get("other_index_armed"):
         found = report.get("other_indices") or []
         found_txt = (", ".join(str(i) for i in found)) if found else "标签未写明，仍按下标拒识"
         return (
             "[Predictor] best.pt 与 class_names.json 成对加载: %d 类。"
-            "v3 拒识类为 YOLO index %d（other / 「非植物/无关图片」；本权重上的拒识下标: %s）。"
+            "拒识类为 YOLO index %d（v3=67 / v4=74，other / 「非植物/无关图片」；本权重上的拒识下标: %s）。"
             "只替换其中一个文件会把无关图标成病害名。"
             % (nc, other_class_index(), found_txt)
         )
     return (
         "[Predictor] best.pt 与 class_names.json 成对加载: %d 类。"
-        "当前不是 v3 的 %s 类拒识头，不会仅因 YOLO index %d 拒识"
+        "当前不在拒识头（%s）里，不会仅因 YOLO index %d 拒识"
         "（64 类模型的 index 1 是 class_1 / 樱桃白粉病）。"
-        % (nc, v3_num_classes() if v3_num_classes() is not None else "禁用", other_class_index())
+        % (nc, heads, other_class_index())
     )
