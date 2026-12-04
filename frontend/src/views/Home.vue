@@ -89,9 +89,15 @@
     <div class="row-3col">
       <div class="card chart-box animate-fade-in" style="animation-delay: 400ms; grid-column: span 1;">
         <div class="section-header">
-          <span class="section-title">病虫害趋势（近7日）</span>
-          <span class="section-badge">单位：个数</span>
+          <span class="section-title">病虫害趋势</span>
+          <span class="section-badge" :class="trendDemo ? 'trend-demo' : ''">{{ trendDemo ? '示例数据' : '历史接口' }}</span>
         </div>
+        <label class="home-region">
+          <span>地区</span>
+          <select v-model="trendRegion" aria-label="病虫害趋势地区">
+            <option v-for="region in trendRegions" :key="region" :value="region">{{ region }}</option>
+          </select>
+        </label>
         <v-chart :option="trendOpt" style="height:280px;width:100%" autoresize />
       </div>
       <div class="card crop-pie-box animate-fade-in" style="animation-delay: 440ms">
@@ -316,12 +322,12 @@ import { LineChart, PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent } from 'echarts/components'
 import VChart from 'vue-echarts'
 import { chartMotion } from '../theme.js'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import axios from 'axios'
 import staticNews from '../data/agriNews.json'
+import { REGIONS, getChartSlice } from '../data/henanChartDemo.js'
 use([CanvasRenderer, LineChart, PieChart, TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent])
 
-const days = ['06/11','06/12','06/13','06/14','06/15','06/16','06/17']
 const now = new Date()
 const today = now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日'
 const hour = now.getHours()
@@ -352,7 +358,30 @@ const guideItems = [
 const agriNews = ref(Array.isArray(staticNews.items) ? staticNews.items : [])
 const newsNote = ref('已核对稿件')
 
+const trendRegion = ref('全省')
+const trendRegions = REGIONS
+const backendWeekly = ref({})
+const weekLabels = ['第16周','第18周','第20周','第22周','第24周','第26周','第28周','第30周','第32周','第34周']
+
+function weeklyFor(crop) {
+  if (trendRegion.value === '全省') {
+    const live = backendWeekly.value[crop]
+    if (Array.isArray(live) && live.length) return live.map(Number)
+  }
+  return getChartSlice(trendRegion.value, crop).weekly
+}
+
+const trendDemo = computed(() => {
+  if (trendRegion.value !== '全省') return true
+  return !['小麦', '玉米', '水稻'].every((crop) => Array.isArray(backendWeekly.value[crop]) && backendWeekly.value[crop].length)
+})
+
 onMounted(async () => {
+  try {
+    const history = await axios.get('/api/history/pest-data', { timeout: 5000 })
+    const weekly = history.data?.data?.weekly_trend_2026
+    if (weekly && typeof weekly === 'object') backendWeekly.value = weekly
+  } catch { /* 接口不可用时用示例曲线 */ }
   try {
     const r = await axios.get('/api/news', { timeout: 5000 })
     const payload = r.data?.data || r.data || {}
@@ -386,8 +415,23 @@ const newsItems = [
   { id:6, title:'高德地图API升级至v2.0', time:'06/12', type:'system' },
 ]
 
-// ===== 趋势图配置（美化版：更多系列、渐变填充、标记点） =====
-const trendOpt = {
+// ===== 趋势图：地区来自 henanChartDemo，全省小麦/玉米/水稻在接口有数时用历史周曲线 =====
+const trendOpt = computed(() => {
+  const palette = { 小麦: '#A67C3D', 玉米: '#3E6B52', 水稻: '#1F4A34' }
+  const series = ['小麦', '玉米', '水稻'].map((name) => {
+    const color = palette[name]
+    return {
+      name,
+      type: 'line',
+      smooth: true,
+      data: weeklyFor(name),
+      symbol: 'circle',
+      symbolSize: 6,
+      lineStyle: { color, width: 2.5 },
+      itemStyle: { color, borderWidth: 2, borderColor: '#F4EFE6' },
+    }
+  })
+  return {
   ...chartMotion,
   tooltip: {
     trigger: 'axis',
@@ -400,7 +444,7 @@ const trendOpt = {
     axisPointer: { type: 'cross', crossStyle: { color: '#6E6256' } },
   },
   legend: {
-    data: ['稻瘟病', '褐斑病', '玉米叶斑病', '棉铃虫', '大豆蚜虫'],
+    data: ['小麦', '玉米', '水稻'],
     bottom: 0,
     icon: 'roundRect',
     itemWidth: 12, itemHeight: 6,
@@ -410,7 +454,7 @@ const trendOpt = {
   },
   grid: { left: 44, right: 12, top: 20, bottom: 38 },
   xAxis: {
-    type: 'category', data: days,
+    type: 'category', data: weekLabels,
     axisLine: { show: false }, axisTick: { show: false },
     axisLabel: { color: '#6E6256', fontSize: 12, fontWeight: 500 },
     boundaryGap: false,
@@ -423,91 +467,9 @@ const trendOpt = {
     axisLabel: { color: '#6E6256', fontSize: 12 },
     minInterval: 5,
   },
-  series: [
-    {
-      name: '稻瘟病', type: 'line', smooth: true, data: [12,18,15,22,28,24,19],
-      symbol: 'circle', symbolSize: 6,
-      lineStyle: { color: '#1F4A34', width: 2.5, cap: 'round' },
-      itemStyle: { color: '#1F4A34', borderWidth: 2, borderColor: '#2A2118' },
-      emphasis: { focus: 'series', itemStyle: { shadowBlur: 8, shadowColor: 'rgba(46,125,50,0.3)', symbolSize: 8 } },
-      areaStyle: {
-        color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(46,125,50,0.25)' },
-            { offset: 0.5, color: 'rgba(46,125,50,0.08)' },
-            { offset: 1, color: 'rgba(46,125,50,0.01)' }
-          ]
-        }
-      },
-      markPoint: {
-        data: [{ type: 'max', name: '最高值' }],
-        symbolSize: [30, 18],
-        itemStyle: { color: '#1F4A34', borderColor: '#2A2118', borderWidth: 1 },
-        label: { fontSize: 12, color: '#2A2118', fontWeight: 600 },
-      },
-    },
-    {
-      name: '褐斑病', type: 'line', smooth: true, data: [8,10,13,9,14,17,12],
-      symbol: 'circle', symbolSize: 5,
-      lineStyle: { color: '#A67C3D', width: 2, cap: 'round' },
-      itemStyle: { color: '#A67C3D', borderWidth: 2, borderColor: '#2A2118' },
-      areaStyle: {
-        color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(232,163,23,0.18)' },
-            { offset: 0.6, color: 'rgba(232,163,23,0.05)' },
-            { offset: 1, color: 'rgba(232,163,23,0.01)' }
-          ]
-        }
-      },
-    },
-    {
-      name: '玉米叶斑病', type: 'line', smooth: true, data: [5,7,6,9,11,8,10],
-      symbol: 'circle', symbolSize: 5,
-      lineStyle: { color: '#6E8B74', width: 2, cap: 'round' },
-      itemStyle: { color: '#6E8B74', borderWidth: 2, borderColor: '#2A2118' },
-      areaStyle: {
-        color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(25,118,210,0.16)' },
-            { offset: 0.6, color: 'rgba(25,118,210,0.04)' },
-            { offset: 1, color: 'rgba(25,118,210,0.01)' }
-          ]
-        }
-      },
-    },
-    {
-      name: '棉铃虫', type: 'line', smooth: true, data: [20,25,18,30,35,28,32],
-      symbol: 'circle', symbolSize: 5,
-      lineStyle: { color: '#C4A574', width: 2, cap: 'round' },
-      itemStyle: { color: '#C4A574', borderWidth: 2, borderColor: '#2A2118' },
-      areaStyle: {
-        color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(236,72,153,0.14)' },
-            { offset: 0.7, color: 'rgba(236,72,153,0.03)' },
-            { offset: 1, color: 'rgba(236,72,153,0.01)' }
-          ]
-        }
-      },
-    },
-    {
-      name: '大豆蚜虫', type: 'line', smooth: true, data: [3,5,4,7,9,6,8],
-      symbol: 'circle', symbolSize: 5,
-      lineStyle: { color: '#A67C3D', width: 2, cap: 'round' },
-      itemStyle: { color: '#A67C3D', borderWidth: 2, borderColor: '#2A2118' },
-      areaStyle: {
-        color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(198,40,40,0.12)' },
-            { offset: 0.7, color: 'rgba(198,40,40,0.03)' },
-            { offset: 1, color: 'rgba(198,40,40,0.01)' }
-          ]
-        }
-      },
-    },
-  ],
-}
+  series,
+  }
+})
 
 // 作物分布饼图 — 雅致版：统一绿色调渐变 + 内外双环
 const cropPieOpt = {
@@ -903,6 +865,13 @@ const cropPieOpt = {
 .gi-crop { font-size: 12px; color: #7C5A28; }
 .wc-condition { font-family: var(--serif); }
 .metric-card:hover { transform: none; box-shadow: none; }
+.home-region { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+.home-region span { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.home-region select {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--gray-200);
+  border-radius: 8px; background: var(--bg-elev); color: var(--text-primary); font-size: 16px;
+}
+.trend-demo { background: var(--amber-soft); color: #7C5A28; }
 .agri-news-badge { background: var(--brand-50); color: var(--brand-300); }
 .agri-news-list {
   list-style: none;

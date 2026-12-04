@@ -1,6 +1,18 @@
 <template>
+  <button
+    v-if="video && video.bvid"
+    type="button"
+    class="ev-link"
+    :class="'ev-' + variant"
+    :title="video.title"
+    :aria-label="variant === 'name' ? name + '，' + label : label"
+    @click.stop="openExplainerPlayer(video)"
+  >
+    <slot v-if="variant === 'name'">{{ name }}</slot>
+    <template v-else>{{ label }}</template>
+  </button>
   <a
-    v-if="video"
+    v-else-if="video"
     class="ev-link"
     :class="'ev-' + variant"
     :href="video.url"
@@ -19,6 +31,7 @@
 <script setup>
 import { computed } from 'vue'
 import { explainerLinkLabel, getExplainerVideo } from '../data/explainerVideos.js'
+import { openExplainerPlayer } from '../explainerPlayer.js'
 
 const props = defineProps({
   name: { type: String, default: '' },
@@ -42,6 +55,21 @@ const label = computed(() => {
   text-underline-offset: 3px;
   -webkit-tap-highlight-color: rgba(31, 74, 52, 0.18);
 }
+button.ev-link {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: inherit;
+  cursor: pointer;
+  background: transparent;
+}
+button.ev-caption {
+  width: 100%;
+  padding: 10px 14px;
+  background: #E7F0E8;
+}
+button.ev-inline { padding: 8px 2px; }
 .ev-link:hover { color: #183C2A; }
 .ev-link:focus-visible {
   outline: 2px solid #1F4A34;

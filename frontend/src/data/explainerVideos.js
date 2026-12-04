@@ -3,7 +3,8 @@
  *
  * 映射表在 explainerVideos.json：键是类别中文名（与 models/class_names.json 一致，
  * 含轻重后缀；另外收录去掉后缀后的病名，以及即将上线的「水稻稻瘟病」）。
- * 每条是 { title, url, kind }。把 url 换成已核对过的具体视频地址即可，页面不用改。
+ * 有核对过的视频时写 { title, bvid, url, kind }，页面内用 bvid 播放。
+ * 没有核对到具体视频时只保留哔哩哔哩搜索 url。
  * url 为 null 表示不提供链接（未知类别、非植物、无关图片、非农作物、other）。
  *
  * 表里没有的名称会按显示名回退到哔哩哔哩搜索：「名称 发病原因 防治」。
@@ -50,8 +51,18 @@ function lookup(map, key) {
 }
 
 function asVideo(entry, fallbackName) {
-  if (!entry || typeof entry !== 'object' || !entry.url) return null
+  if (!entry || typeof entry !== 'object') return null
   const kind = entry.kind === 'healthy' || isHealthyName(fallbackName) ? 'healthy' : 'disease'
+  const bvid = typeof entry.bvid === 'string' && /^BV[\w]+$/.test(entry.bvid) ? entry.bvid : ''
+  if (bvid) {
+    return {
+      title: entry.title || fallbackName,
+      bvid,
+      url: entry.url || `https://www.bilibili.com/video/${bvid}`,
+      kind: entry.kind === 'healthy' ? 'healthy' : kind,
+    }
+  }
+  if (!entry.url) return null
   return {
     title: entry.title || fallbackName,
     url: entry.url,
