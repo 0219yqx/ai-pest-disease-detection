@@ -133,7 +133,7 @@
             <div v-for="p in displayMajorPests" :key="p.name" class="pml-item">
               <div class="pml-head">
                 <span class="pml-dot" :style="{background: cropColor(p.crop)}"></span>
-                <span class="pml-name">{{ p.name }}</span>
+                <ExplainerVideoLink class="pml-name" :name="p.name" variant="name" />
                 <span class="pml-sev" :class="severityClass(p.severity)">{{ p.severity || '—' }}</span>
               </div>
               <div class="pml-meta">{{ p.risk_zone || '—' }} · {{ p.crop || '—' }}</div>
@@ -292,6 +292,8 @@ import { ref, computed, onMounted, onBeforeUnmount, reactive, nextTick } from 'v
 import { useRouter } from 'vue-router'
 import { PEST_KNOWLEDGE, CROP_COLOR_MAP } from '../data/knowledgeData.js'
 import { normalizeAlerts, normalizeMajorPests, severityInitial } from '../majorPestNormalize.js'
+import { getExplainerVideo } from '../data/explainerVideos.js'
+import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { BarChart, LineChart, PieChart } from 'echarts/charts'
@@ -689,6 +691,22 @@ const pestPieOpt = {
 // ==================== 地图初始化 ====================
 
 // 高德地图标记加载（单独提取为函数，方便降级复用）
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]))
+}
+
+function pestInfoHtml(name) {
+  const safe = escapeHtml(name)
+  const video = getExplainerVideo(name)
+  if (!video) return `<div style="font-size:14px;font-weight:600;color:#2A2118;">${safe}</div>`
+  const url = escapeHtml(video.url)
+  const caption = video.kind === 'healthy' ? '▶ 观看讲解视频：栽培管理' : '▶ 观看讲解视频：发病原因与防治方法'
+  return `<div style="font-size:14px;font-weight:700;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1F4A34;text-decoration:underline;text-underline-offset:3px;">${safe}</a></div>`
+    + `<a href="${url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;min-height:44px;line-height:1.4;padding:8px 0;color:#1F4A34;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;">${caption}</a>`
+}
+
 function loadMapMarkers(map) {
   const sevConf = { '高': { bg:'#A67C3D', size:38, pulse:true }, '中': { bg:'#C4A574', size:30, pulse:false }, '低': { bg:'#1F4A34', size:24, pulse:false } }
   const markers = []
@@ -719,7 +737,7 @@ function loadMapMarkers(map) {
               '<span style="font-size:12px;padding:2px 8px;border-radius:999px;background:' + sevColor + '18;color:' + sevColor + ';font-weight:600;">' + c.severity + '风险</span>' +
               '</div>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">' +
-              '<div style="padding:8px 10px;background:#EFE8DC;border-radius:2px;"><div style="font-size:12px;color:#5E5348;margin-bottom:2px;">主要病虫害</div><div style="font-size:14px;font-weight:600;color:#2A2118;">' + c.pest + '</div></div>' +
+              '<div style="padding:8px 10px;background:#EFE8DC;border-radius:2px;grid-column:1 / -1;"><div style="font-size:12px;color:#5E5348;margin-bottom:2px;">主要病虫害</div>' + pestInfoHtml(c.pest) + '</div>' +
               '<div style="padding:8px 10px;background:#EFE8DC;border-radius:2px;"><div style="font-size:12px;color:#5E5348;margin-bottom:2px;">发生面积</div><div style="font-size:14px;font-weight:600;color:#2A2118;">' + c.area + ' 万亩</div></div>' +
               '<div style="padding:8px 10px;background:#EFE8DC;border-radius:2px;"><div style="font-size:12px;color:#5E5348;margin-bottom:2px;">所属作物</div><div style="font-size:14px;font-weight:600;color:#2A2118;">' + c.crop + '</div></div>' +
               '<div style="padding:8px 10px;background:#EFE8DC;border-radius:2px;"><div style="font-size:12px;color:#5E5348;margin-bottom:2px;">监测频次</div><div style="font-size:14px;font-weight:600;color:#2A2118;">' + c.freq + ' 次/周</div></div>' +

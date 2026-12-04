@@ -107,8 +107,11 @@
               </div>
               <span class="rb-source">{{ sourceLabel }}</span>
             </div>
-            <div class="rb-name">{{ result.disease || result.pest_name }}</div>
+            <div class="rb-name">
+              <ExplainerVideoLink :name="result.disease || result.pest_name" variant="name" />
+            </div>
             <div v-if="result.sci" class="rb-sci">{{ result.sci }}</div>
+            <ExplainerVideoLink :name="result.disease || result.pest_name" variant="caption" />
             <div class="rb-conf-wrap">
               <div class="rb-conf-bar">
                 <div class="rb-conf-fill" :style="{width: ((result.confidence||0)*100).toFixed(0)+'%'}"></div>
@@ -145,6 +148,7 @@
                 <span class="cb-rank">{{ idx + 1 }}</span>
                 <div class="cb-info">
                   <div class="cb-name">{{ c.name }}</div>
+                  <ExplainerVideoLink :name="c.name" variant="inline" />
                   <div class="cb-crop">{{ c.crop }}</div>
                 </div>
                 <div class="cb-bar-wrap">
@@ -236,6 +240,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { PEST_KNOWLEDGE, CROP_COLOR_MAP, MODEL_CLASSES } from '../data/knowledgeData.js'
+import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
 
 const router = useRouter()
 
@@ -573,7 +578,7 @@ function resetUpload() {
 .rb-sev-low  { background: var(--brand-50); color: var(--brand-300); }
 .rb-source { font-size: 12px; color: var(--text-tertiary); background: var(--gray-100); padding: 2px 8px; border-radius: 999px; }
 .rb-name { font-size: 24px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; letter-spacing: -0.3px; }
-.rb-sci { font-size: 12px; color: var(--text-tertiary); font-style: italic; margin-bottom: 12px; }
+.rb-sci { font-size: 12px; color: var(--text-tertiary); font-style: italic; margin-top: 2px; margin-bottom: 12px; }
 .rb-conf-wrap { display: flex; align-items: center; gap: 10px; }
 .rb-conf-bar {
   flex: 1; height: 8px; background: var(--gray-100); border-radius: 4px; overflow: hidden;
@@ -628,7 +633,7 @@ function resetUpload() {
   background: var(--gray-100); flex-shrink: 0;
 }
 .cb-item-top .cb-rank { background: var(--brand-600); color: #fff; }
-.cb-info { flex-shrink: 0; min-width: 90px; }
+.cb-info { flex: 1 1 140px; min-width: 0; }
 .cb-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
 .cb-crop { font-size: 12px; color: var(--text-tertiary); }
 .cb-bar-wrap { flex: 1; height: 5px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }

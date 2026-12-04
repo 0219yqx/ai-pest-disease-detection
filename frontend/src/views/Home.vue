@@ -199,7 +199,7 @@
           <div class="effect-grid">
             <div v-for="e in effectItems" :key="e.name" class="effect-item">
               <div class="ei-head">
-                <span class="ei-name">{{ e.name }}</span>
+                <ExplainerVideoLink class="ei-name" :name="e.name" variant="name" />
                 <span class="ei-rate" :style="{ color: e.rateColor }">{{ e.rate }}%</span>
               </div>
               <div class="ei-bar-bg">
@@ -340,6 +340,7 @@ import { LineChart, PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent } from 'echarts/components'
 import VChart from 'vue-echarts'
 import { chartMotion } from '../theme.js'
+import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
 use([CanvasRenderer, LineChart, PieChart, TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent])
 
 const days = ['06/11','06/12','06/13','06/14','06/15','06/16','06/17']

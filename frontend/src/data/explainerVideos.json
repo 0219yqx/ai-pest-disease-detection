@@ -1,0 +1,403 @@
+{
+  "樱桃健康": {
+    "title": "樱桃栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E6%A8%B1%E6%A1%83%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "樱桃白粉病": {
+    "title": "樱桃白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%A8%B1%E6%A1%83%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "樱桃白粉病_严重": {
+    "title": "樱桃白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%A8%B1%E6%A1%83%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米健康": {
+    "title": "玉米栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "玉米叶斑病_轻": {
+    "title": "玉米叶斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E5%8F%B6%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米叶斑病_重": {
+    "title": "玉米叶斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E5%8F%B6%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米灰斑病": {
+    "title": "玉米灰斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E7%81%B0%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米锈病_轻": {
+    "title": "玉米锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米锈病_重": {
+    "title": "玉米锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米健康_2": {
+    "title": "玉米栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "水稻褐斑病_轻": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻褐斑病_重": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病_轻": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病_重": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻叶枯病_轻": {
+    "title": "水稻叶枯病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E5%8F%B6%E6%9E%AF%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻叶枯病_重": {
+    "title": "水稻叶枯病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E5%8F%B6%E6%9E%AF%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "苹果健康": {
+    "title": "苹果栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8B%B9%E6%9E%9C%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "苹果赤霉病": {
+    "title": "苹果赤霉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8B%B9%E6%9E%9C%E8%B5%A4%E9%9C%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄健康": {
+    "title": "葡萄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "葡萄黑痘病_轻": {
+    "title": "葡萄黑痘病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%BB%91%E7%97%98%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄黑痘病_中": {
+    "title": "葡萄黑痘病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%BB%91%E7%97%98%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄黑痘病_重": {
+    "title": "葡萄黑痘病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%BB%91%E7%97%98%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄霜霉病_轻": {
+    "title": "葡萄霜霉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%9C%9C%E9%9C%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄霜霉病_重": {
+    "title": "葡萄霜霉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%9C%9C%E9%9C%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄健康_2": {
+    "title": "葡萄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "柑橘黄龙病_早期": {
+    "title": "柑橘黄龙病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E9%BB%84%E9%BE%99%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘黄龙病_严重": {
+    "title": "柑橘黄龙病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E9%BB%84%E9%BE%99%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_轻": {
+    "title": "柑橘疮痂病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E7%96%AE%E7%97%82%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_中": {
+    "title": "柑橘疮痂病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E7%96%AE%E7%97%82%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_重": {
+    "title": "柑橘疮痂病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E7%96%AE%E7%97%82%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米健康_3": {
+    "title": "玉米栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "玉米灰斑病_严重": {
+    "title": "玉米灰斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E7%81%B0%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米灰斑病_轻微": {
+    "title": "玉米灰斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E7%81%B0%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓健康": {
+    "title": "草莓栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "草莓早疫病_轻": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓早疫病_重": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病_轻": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病_重": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄健康": {
+    "title": "番茄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄晚疫病_轻": {
+    "title": "番茄晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄晚疫病_重": {
+    "title": "番茄晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄健康_2": {
+    "title": "番茄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄白粉病_轻": {
+    "title": "番茄白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄白粉病_重": {
+    "title": "番茄白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄细菌病": {
+    "title": "番茄细菌病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E7%BB%86%E8%8F%8C%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄健康_3": {
+    "title": "番茄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄早疫病_轻": {
+    "title": "番茄早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄早疫病_重": {
+    "title": "番茄早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_早期": {
+    "title": "番茄黄化曲叶病毒：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E9%BB%84%E5%8C%96%E6%9B%B2%E5%8F%B6%E7%97%85%E6%AF%92%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_严重": {
+    "title": "番茄黄化曲叶病毒：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E9%BB%84%E5%8C%96%E6%9B%B2%E5%8F%B6%E7%97%85%E6%AF%92%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "黄瓜健康": {
+    "title": "黄瓜栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E7%93%9C%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "黄瓜白粉病": {
+    "title": "黄瓜白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E7%93%9C%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "黄瓜细菌性叶斑病": {
+    "title": "黄瓜细菌性叶斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E7%93%9C%E7%BB%86%E8%8F%8C%E6%80%A7%E5%8F%B6%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "黄瓜健康_2": {
+    "title": "黄瓜栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E9%BB%84%E7%93%9C%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "玉米健康_4": {
+    "title": "玉米栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "玉米健康_5": {
+    "title": "玉米栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄健康_4": {
+    "title": "番茄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄健康_5": {
+    "title": "番茄栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "番茄黄化曲叶病毒_中期": {
+    "title": "番茄黄化曲叶病毒：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E9%BB%84%E5%8C%96%E6%9B%B2%E5%8F%B6%E7%97%85%E6%AF%92%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_后期": {
+    "title": "番茄黄化曲叶病毒：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E9%BB%84%E5%8C%96%E6%9B%B2%E5%8F%B6%E7%97%85%E6%AF%92%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "未知类别": null,
+  "马铃薯早疫病": {
+    "title": "马铃薯早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E9%A9%AC%E9%93%83%E8%96%AF%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "马铃薯晚疫病": {
+    "title": "马铃薯晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E9%A9%AC%E9%93%83%E8%96%AF%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "马铃薯健康": {
+    "title": "马铃薯栽培管理",
+    "url": "https://search.bilibili.com/all?keyword=%E9%A9%AC%E9%93%83%E8%96%AF%20%E6%A0%BD%E5%9F%B9%E7%AE%A1%E7%90%86",
+    "kind": "healthy"
+  },
+  "玉米叶斑病": {
+    "title": "玉米叶斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E5%8F%B6%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米锈病": {
+    "title": "玉米锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%89%E7%B1%B3%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻褐斑病": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻叶枯病": {
+    "title": "水稻叶枯病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E5%8F%B6%E6%9E%AF%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄黑痘病": {
+    "title": "葡萄黑痘病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%BB%91%E7%97%98%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄霜霉病": {
+    "title": "葡萄霜霉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%91%A1%E8%90%84%E9%9C%9C%E9%9C%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘黄龙病": {
+    "title": "柑橘黄龙病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E9%BB%84%E9%BE%99%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "柑橘疮痂病": {
+    "title": "柑橘疮痂病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%9F%91%E6%A9%98%E7%96%AE%E7%97%82%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓早疫病": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄晚疫病": {
+    "title": "番茄晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄白粉病": {
+    "title": "番茄白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄早疫病": {
+    "title": "番茄早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒": {
+    "title": "番茄黄化曲叶病毒：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E7%95%AA%E8%8C%84%E9%BB%84%E5%8C%96%E6%9B%B2%E5%8F%B6%E7%97%85%E6%AF%92%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻稻瘟病": {
+    "title": "水稻稻瘟病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E7%A8%BB%E7%98%9F%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "非农作物": null,
+  "非植物": null,
+  "无关图片": null,
+  "other": null,
+  "其他": null
+}
