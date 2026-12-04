@@ -95,16 +95,17 @@
         <div class="card sp-card animate-fade-in" style="animation-delay:160ms">
           <div class="panel-header">
             <span class="panel-title">实时预警</span>
-            <span class="panel-badge badge-red">{{ displayAlerts.length }} 条</span>
+            <span class="panel-badge badge-red">{{ visibleAlerts.length }} 条</span>
           </div>
           <div class="alert-list">
+            <p v-if="!visibleAlerts.length" class="filter-empty">当前筛选下暂无预警。</p>
             <div
-              v-for="(a, idx) in displayAlerts"
+              v-for="(a, idx) in visibleAlerts"
               :key="a.id"
               class="alert-item"
               :class="'alert-' + a.level"
               :style="{ animationDelay: idx * 60 + 'ms' }"
-              @click="activeCrop = a.crop"
+              @click="selectFromCrop(a.crop)"
             >
               <div class="al-icon">
                 <svg v-if="a.level==='high'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01"/></svg>
@@ -127,10 +128,10 @@
         <div class="card sp-card animate-fade-in" style="animation-delay:220ms">
           <div class="panel-header">
             <span class="panel-title">重大病虫害概览</span>
-            <span class="panel-badge">全国农技中心</span>
+            <span class="panel-badge">{{ pestListDemo ? '示例数据' : '全国农技中心' }}</span>
           </div>
           <div class="pest-mini-list">
-            <div v-for="p in displayMajorPests" :key="p.name" class="pml-item">
+            <div v-for="p in visibleMajorPests" :key="p.name + p.crop" class="pml-item">
               <div class="pml-head">
                 <span class="pml-dot" :style="{background: cropColor(p.crop)}"></span>
                 <ExplainerVideoLink class="pml-name" :name="p.name" variant="name" />
@@ -153,20 +154,27 @@
     </div>
 
     <!-- ============ 底部：三列数据面板 ============ -->
+    <div class="chart-filter-bar">
+      <label class="chart-filter">
+        <span>地区</span>
+        <select v-model="selectedRegion" aria-label="选择地区">
+          <option v-for="region in regionOptions" :key="region" :value="region">{{ region }}</option>
+        </select>
+      </label>
+      <label class="chart-filter">
+        <span>作物</span>
+        <select v-model="selectedCrop" aria-label="选择作物">
+          <option v-for="crop in chartCrops" :key="crop" :value="crop">{{ crop }}</option>
+        </select>
+      </label>
+      <p class="chart-filter-note">病种占比，以及未接入历史接口的地市、作物曲线，均为示例数据。</p>
+    </div>
     <div class="bottom-grid">
       <!-- 月度趋势 -->
       <div class="card animate-fade-in" style="animation-delay:300ms">
         <div class="panel-header">
           <span class="panel-title">月度发生趋势</span>
-          <div class="trend-crop-tabs">
-            <button
-              v-for="t in trendCrops"
-              :key="t"
-              class="tct-btn"
-              :class="{active: trendCrop === t}"
-              @click="trendCrop = t"
-            >{{ t }}</button>
-          </div>
+          <span class="demo-badge">{{ monthlySourceLabel }}</span>
         </div>
         <v-chart :option="monthlyTrendOpt" style="height:220px;width:100%" autoresize />
         <div class="workflow-strip">
@@ -189,6 +197,7 @@
       <div class="card animate-fade-in" style="animation-delay:360ms">
         <div class="panel-header">
           <span class="panel-title">周度监测趋势（4-8月）</span>
+          <span class="demo-badge">{{ weeklySourceLabel }}</span>
         </div>
         <v-chart :option="weeklyTrendOpt" style="height:220px;width:100%" autoresize />
         <div class="workflow-strip">
@@ -211,6 +220,7 @@
       <div class="card animate-fade-in" style="animation-delay:420ms">
         <div class="panel-header">
           <span class="panel-title">病虫害类型分布</span>
+          <span class="demo-badge">示例数据</span>
         </div>
         <v-chart :option="pestPieOpt" style="height:220px;width:100%" autoresize />
         <div class="workflow-strip">
@@ -294,6 +304,7 @@ import { PEST_KNOWLEDGE, CROP_COLOR_MAP } from '../data/knowledgeData.js'
 import { normalizeAlerts, normalizeMajorPests, severityInitial } from '../majorPestNormalize.js'
 import { getExplainerVideo } from '../data/explainerVideos.js'
 import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
+import { CHART_CROPS, REGIONS, getChartSlice, regionCityName } from '../data/henanChartDemo.js'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { BarChart, LineChart, PieChart } from 'echarts/charts'
@@ -310,7 +321,12 @@ const pestTotalCount = computed(() => PEST_KNOWLEDGE.length)
 
 // ==================== 响应式状态 ====================
 const activeCrop = ref('all')
-const trendCrop = ref('小麦')
+const selectedRegion = ref('全省')
+const selectedCrop = ref('小麦')
+const regionOptions = REGIONS
+const chartCrops = CHART_CROPS
+const backendMonthly = ref({})
+const backendWeekly = ref({})
 const mapLoading = ref(false)
 const amapContainer = ref(null)
 
@@ -420,18 +436,38 @@ const cropFilterList = computed(() => {
   ]
 })
 
-const filterCrop = (key) => { activeCrop.value = key }
+const filterCrop = (key) => {
+  activeCrop.value = key
+  if (chartCrops.includes(key)) selectedCrop.value = key
+}
+
+function selectFromCrop(crop) {
+  const name = String(crop || '')
+  activeCrop.value = name || 'all'
+  const hit = chartCrops.find((item) => name.includes(item))
+  if (hit) selectedCrop.value = hit
+}
+
+function selectCity(city) {
+  if (!city) return
+  selectFromCrop(city.crop)
+  if (city.name === '济源市') selectedRegion.value = '济源示范区'
+  else if (regionOptions.includes(city.name)) selectedRegion.value = city.name
+}
 
 const filteredCities = computed(() => {
-  if (activeCrop.value === 'all') return cityData
-  return cityData.filter(c => c.crop === activeCrop.value)
+  const cityName = regionCityName(selectedRegion.value)
+  let rows = cityData
+  if (cityName) rows = rows.filter(c => c.name === cityName)
+  if (activeCrop.value === 'all') return rows
+  return rows.filter(c => c.crop === activeCrop.value)
 })
 
 const highCount = computed(() => filteredCities.value.filter(c => c.severity === '高').length)
 const midCount = computed(() => filteredCities.value.filter(c => c.severity === '中').length)
 const lowCount = computed(() => filteredCities.value.filter(c => c.severity === '低').length)
-const highPct = computed(() => Math.round(highCount.value / 18 * 100))
-const midPct = computed(() => Math.round(midCount.value / 18 * 100))
+const highPct = computed(() => Math.round(highCount.value / (filteredCities.value.length || 1) * 100))
+const midPct = computed(() => Math.round(midCount.value / (filteredCities.value.length || 1) * 100))
 const totalArea = computed(() => filteredCities.value.reduce((s, c) => s + c.area, 0).toFixed(1))
 
 // ==================== Fallback 数据 ====================
@@ -477,14 +513,72 @@ const fallbackWeekTrend = {
 const displayAlerts = computed(() => alerts.value.length > 0 ? alerts.value : fallbackAlerts)
 const displayMajorPests = computed(() => majorPests.value.length > 0 ? majorPests.value : fallbackMajorPests)
 
+const visibleAlerts = computed(() => {
+  const crop = selectedCrop.value
+  const city = regionCityName(selectedRegion.value).replace(/市$/, '')
+  return displayAlerts.value.filter((item) => {
+    const itemCrop = String(item.crop || '')
+    if (itemCrop && !itemCrop.includes(crop) && !crop.includes(itemCrop)) return false
+    if (!city) return true
+    const text = `${item.title || ''}${item.desc || ''}${item.risk_zone || ''}`
+    return text.includes(city)
+  })
+})
+
+const visiblePestState = computed(() => {
+  const crop = selectedCrop.value
+  const city = regionCityName(selectedRegion.value).replace(/市$/, '')
+  let rows = displayMajorPests.value.filter((item) => String(item.crop || '').includes(crop))
+  if (city) {
+    rows = rows.filter((item) => `${item.risk_zone || ''}${item.name || ''}`.includes(city))
+  }
+  if (rows.length) return { demo: false, rows }
+  const slice = getChartSlice(selectedRegion.value, crop)
+  return {
+    demo: true,
+    rows: slice.diseases.map((item) => ({
+      name: item.name,
+      crop,
+      severity: item.value >= 30 ? '偏重' : '中等',
+      risk_zone: selectedRegion.value,
+      area_ratio: item.value,
+      area_desc: `示例占比 ${item.value}%`,
+      trend_dir: 'steady',
+      trend_text: '示例数据',
+    })),
+  }
+})
+const visibleMajorPests = computed(() => visiblePestState.value.rows)
+const pestListDemo = computed(() => visiblePestState.value.demo)
+
+function seriesFromBackend(table, crop) {
+  const values = table?.[crop]
+  return Array.isArray(values) && values.length ? values.map(Number) : null
+}
+
+const activeSlice = computed(() => getChartSlice(selectedRegion.value, selectedCrop.value))
+const monthlySeries = computed(() => {
+  if (selectedRegion.value === '全省') {
+    const live = seriesFromBackend(backendMonthly.value, selectedCrop.value)
+    if (live) return { values: live, demo: false }
+  }
+  return { values: activeSlice.value.monthly, demo: true }
+})
+const weeklySeries = computed(() => {
+  if (selectedRegion.value === '全省') {
+    const live = seriesFromBackend(backendWeekly.value, selectedCrop.value)
+    if (live) return { values: live, demo: false }
+  }
+  return { values: activeSlice.value.weekly, demo: true }
+})
+const monthlySourceLabel = computed(() => monthlySeries.value.demo ? '示例数据' : '历史接口')
+const weeklySourceLabel = computed(() => weeklySeries.value.demo ? '示例数据' : '历史接口')
+
 // ==================== ECharts 图表配置 ====================
-const trendCrops = ['小麦', '玉米', '水稻', '番茄', '棉花']
 
 const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
 const monthlyWorkflow = computed(() => {
-  const vals = monthTrend.value.values?.length
-    ? monthTrend.value.values
-    : (fallbackMonthTrend[trendCrop.value] || fallbackMonthTrend['小麦'])
+  const vals = monthlySeries.value.values
   const maxVal = Math.max(...vals)
   const peakIndex = vals.indexOf(maxVal)
   const currentVal = vals[new Date().getMonth()] || vals[peakIndex] || 0
@@ -498,25 +592,19 @@ const monthlyWorkflow = computed(() => {
 })
 
 const weeklyWorkflow = computed(() => {
-  const crops = ['水稻', '小麦', '玉米', '棉花']
-  const rows = crops.map((crop) => {
-    const data = weekTrend.value[crop] || fallbackWeekTrend[crop] || []
-    const last = data[data.length - 1] || 0
-    const previous = data[data.length - 2] || 0
-    return { crop, last, delta: last - previous }
-  }).sort((a, b) => b.delta - a.delta)
-  const top = rows[0] || { crop: '--', last: 0, delta: 0 }
+  const data = weeklySeries.value.values || []
+  const last = data[data.length - 1] || 0
+  const previous = data[data.length - 2] || 0
+  const delta = last - previous
   return {
-    crop: `${top.crop} ${top.delta >= 0 ? '+' : ''}${top.delta}`,
-    level: top.last >= 35 ? '偏高' : top.last >= 18 ? '中等' : '平稳',
-    action: top.last >= 35 ? '48小时内巡检' : top.last >= 18 ? '本周抽检' : '常规巡查',
+    crop: `${selectedCrop.value} ${delta >= 0 ? '+' : ''}${delta}`,
+    level: last >= 35 ? '偏高' : last >= 18 ? '中等' : '平稳',
+    action: last >= 35 ? '48小时内巡检' : last >= 18 ? '本周抽检' : '常规巡查',
   }
 })
 
 const monthlyTrendOpt = computed(() => {
-  const vals = monthTrend.value.values?.length
-    ? monthTrend.value.values
-    : (fallbackMonthTrend[trendCrop.value] || fallbackMonthTrend['小麦'])
+  const vals = monthlySeries.value.values.length ? monthlySeries.value.values : [0]
   const maxVal = Math.max(...vals, 10)
   const curMonth = new Date().getMonth() // 0-indexed
   return {
@@ -571,23 +659,33 @@ const monthlyTrendOpt = computed(() => {
 })
 
 const weeklyTrendOpt = computed(() => {
-  const hasData = weekTrend.value && Object.keys(weekTrend.value).length > 0
-  const crops = ['水稻', '小麦', '玉米', '棉花']
+  const crop = selectedCrop.value
+  const region = selectedRegion.value
   const palette = {
-    '水稻': HEX.rice, '小麦': HEX.wheat,
-    '玉米': HEX.corn, '棉花': HEX.cotton,
+    '水稻': HEX.rice, '小麦': HEX.wheat, '玉米': HEX.corn, '番茄': HEX.cotton,
+    '葡萄': '#6E8B74', '苹果': '#8C4E32', '柑橘': '#C4A574', '草莓': '#A34A2E',
+    '黄瓜': HEX.rice, '樱桃': '#7C5A28', '马铃薯': '#3E6B52',
   }
-  const doSeries = (name) => {
-    const data = hasData && weekTrend.value[name] ? weekTrend.value[name] : (fallbackWeekTrend[name] || [0,0,0,0,0,0,0,0,0,0])
-    const c = palette[name]
-    return {
-      name, type:'line', smooth:true, symbol:'circle', symbolSize:5, data,
-      lineStyle:{width:2.5, color:c},
-      itemStyle:{color:c, borderWidth:2, borderColor:'#F4EFE6'},
-      areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,
-        colorStops:[{offset:0,color: rgba(c,0.22)}, {offset:1,color:'rgba(0,0,0,0)'}]}},
-    }
+  const color = palette[crop] || HEX.brand
+  const series = [{
+    name: `${region}${crop}`,
+    type:'line', smooth:true, symbol:'circle', symbolSize:5,
+    data: weeklySeries.value.values,
+    lineStyle:{width:2.5, color},
+    itemStyle:{color, borderWidth:2, borderColor:'#F4EFE6'},
+    areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,
+      colorStops:[{offset:0,color: rgba(color,0.22)}, {offset:1,color:'rgba(0,0,0,0)'}]}},
+  }]
+  if (region !== '全省') {
+    const province = getChartSlice('全省', crop).weekly
+    series.push({
+      name: `全省${crop}`,
+      type:'line', smooth:true, symbol:'none', data: province,
+      lineStyle:{width:1.5, type:'dashed', color: HEX.text3},
+      itemStyle:{color: HEX.text3},
+    })
   }
+  const crops = series.map(item => item.name)
   return {
     animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     animationDuration: 1100,
@@ -620,37 +718,32 @@ const weeklyTrendOpt = computed(() => {
       splitLine:{lineStyle:{color:'#EFE8DC', type:'dashed'}},
       axisLabel:{color: HEX.text3, fontSize: 12},
     },
-    series: crops.map(doSeries),
+    series,
   }
 })
 
-const pestPieData = [
-  {value:42, name:'真菌性病害', itemStyle:{color: HEX.cotton}},
-  {value:22, name:'鳞翅目害虫', itemStyle:{color: HEX.wheat}},
-  {value:15, name:'刺吸式害虫', itemStyle:{color: HEX.corn}},
-  {value:12, name:'细菌性病害', itemStyle:{color: HEX.rice}},
-  {value:6,  name:'病毒性病害', itemStyle:{color:'#C4A574'}},
-  {value:3,  name:'线虫病害',   itemStyle:{color:'#2F6A48'}},
-].sort((a,b) => b.value - a.value)
+const PIE_COLORS = ['#8C4E32', '#A67C3D', '#1F4A34', '#3E6B52', '#C4A574', '#6E6256', '#2F6A48']
+
+const pestPieData = computed(() => {
+  return activeSlice.value.diseases
+    .map((item, index) => ({
+      name: item.name,
+      value: item.value,
+      itemStyle: { color: PIE_COLORS[index % PIE_COLORS.length] },
+    }))
+    .sort((a, b) => b.value - a.value)
+})
 
 const typeWorkflow = computed(() => {
-  const primary = pestPieData[0] || { name: '--', value: 0 }
-  const actionMap = {
-    '真菌性病害': '叶片病斑样本',
-    '鳞翅目害虫': '幼虫与取食痕迹',
-    '刺吸式害虫': '叶背虫口密度',
-    '细菌性病害': '水渍状病斑',
-    '病毒性病害': '黄化皱缩症状',
-    '线虫病害': '根部样本',
-  }
+  const primary = pestPieData.value[0] || { name: '--', value: 0 }
   return {
     primary: primary.name,
     share: primary.value,
-    action: actionMap[primary.name] || '异常样本',
+    action: '核对该病症状',
   }
 })
 
-const pestPieOpt = {
+const pestPieOpt = computed(() => ({
   animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   animationDuration: 1100,
   animationEasing: 'cubicOut',
@@ -669,7 +762,7 @@ const pestPieOpt = {
     itemWidth: 10, itemHeight: 10, itemGap: 8,
     textStyle: { color: HEX.text3, fontSize: 12 },
     formatter: (name) => {
-      const item = pestPieData.find(d => d.name === name)
+      const item = pestPieData.value.find(d => d.name === name)
       return `${name}  ${item ? item.value : 0}%`
     },
   },
@@ -684,9 +777,9 @@ const pestPieOpt = {
       scaleSize: 8,
       itemStyle:{shadowBlur:14, shadowColor:'rgba(0,0,0,0.16)'},
     },
-    data: pestPieData,
+    data: pestPieData.value,
   }],
-}
+}))
 
 // ==================== 地图初始化 ====================
 
@@ -771,7 +864,7 @@ function frameHenan(map) {
 const onMapClick = (params) => {
   if (params.name && cityData.find(c => c.name === params.name)) {
     const city = cityData.find(c => c.name === params.name)
-    if (city) activeCrop.value = city.crop
+    if (city) selectCity(city)
   }
 }
 
@@ -786,9 +879,12 @@ const loadBackendData = async () => {
     ])
     if (alertRes.data?.length) alerts.value = normalizeAlerts(alertRes.data)
     if (pestRes.data?.length) majorPests.value = normalizeMajorPests(pestRes.data)
-    if (trendRes.data?.values?.length) monthTrend.value = trendRes.data
+    if (trendRes.data?.values?.length && trendRes.data.crop) {
+      backendMonthly.value = { ...backendMonthly.value, [trendRes.data.crop]: trendRes.data.values }
+    }
     const full = weekRes.data || {}
-    if (full.weekly_trend_2026) weekTrend.value = full.weekly_trend_2026
+    if (full.monthly_trend) backendMonthly.value = { ...backendMonthly.value, ...full.monthly_trend }
+    if (full.weekly_trend_2026) backendWeekly.value = full.weekly_trend_2026
   } catch (e) {
     console.warn('后端数据加载失败，使用本地数据', e)
   }
@@ -858,7 +954,7 @@ const renderFallbackMap = () => {
     g.addEventListener('click', () => {
       const name = g.getAttribute('data-city')
       const city = cityData.find(c => c.name === name)
-      if (city) activeCrop.value = city.crop
+      if (city) selectCity(city)
     })
   })
 }
@@ -1057,6 +1153,23 @@ onMounted(async () => {
   display:block; font-size: 12px; color:var(--text-primary);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+.chart-filter-bar {
+  display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;
+  margin: 4px 0 12px;
+}
+.chart-filter { display:flex; flex-direction:column; gap:4px; min-width: 160px; flex: 1; }
+.chart-filter span { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.chart-filter select {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--gray-200);
+  border-radius: 8px; background: var(--bg-elev); color: var(--text-primary);
+  font-size: 16px;
+}
+.chart-filter-note { flex: 2 1 220px; margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-tertiary); }
+.demo-badge {
+  font-size: 12px; font-weight: 700; color: #7C5A28; background: var(--amber-soft);
+  border: 1px solid var(--amber-line); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+.filter-empty { margin: 8px 0 0; font-size: 13px; color: var(--text-tertiary); }
 .trend-crop-tabs { display:flex; gap:4px; flex-wrap:wrap; }
 .tct-btn {
   padding:3px 10px; border-radius:6px; border:1.5px solid var(--gray-200);

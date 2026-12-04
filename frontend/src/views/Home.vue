@@ -56,20 +56,6 @@
         </div>
       </div>
       <div class="metric-card card-ribbon animate-fade-in" style="animation-delay: 240ms">
-        <div class="mc-icon-wrap mc-icon-red">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01"/></svg>
-        </div>
-        <div class="mc-body">
-          <div class="mc-label">待处理预警</div>
-          <div class="mc-value" v-count>5</div>
-        </div>
-        <div class="mc-progress"><div class="mc-bar mc-bar-red" style="width:18%"></div></div>
-        <div class="mc-footer">
-          <span>需立即处理</span>
-          <span class="delta delta-down">↓ 2</span>
-        </div>
-      </div>
-      <div class="metric-card card-ribbon animate-fade-in" style="animation-delay: 300ms">
         <div class="mc-icon-wrap mc-icon-purple">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 0 0-8-8v8h8z" opacity="0.5"/></svg>
         </div>
@@ -190,27 +176,17 @@
           </div>
         </div>
 
-        <!-- 防治效果追踪 -->
-        <div class="card effect-box animate-fade-in" style="animation-delay: 560ms; margin-top:14px">
+        <div class="card agri-news animate-fade-in" style="animation-delay: 560ms; margin-top:14px">
           <div class="section-header">
-            <span class="section-title">近期防治效果</span>
-            <span class="section-badge effect-badge">本月</span>
+            <span class="section-title">农事新闻</span>
+            <span class="section-badge agri-news-badge">{{ newsNote }}</span>
           </div>
-          <div class="effect-grid">
-            <div v-for="e in effectItems" :key="e.name" class="effect-item">
-              <div class="ei-head">
-                <ExplainerVideoLink class="ei-name" :name="e.name" variant="name" />
-                <span class="ei-rate" :style="{ color: e.rateColor }">{{ e.rate }}%</span>
-              </div>
-              <div class="ei-bar-bg">
-                <div class="ei-bar-fill" :style="{ width: e.rate + '%', background: e.barColor }"></div>
-              </div>
-              <div class="ei-foot">
-                <span>处理 {{ e.count }} 次</span>
-                <span>{{ e.trend }}</span>
-              </div>
-            </div>
-          </div>
+          <ul class="agri-news-list">
+            <li v-for="item in agriNews" :key="item.url">
+              <a class="agri-news-link" :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+              <div class="agri-news-meta">{{ item.date }} · {{ item.source }}</div>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -340,7 +316,9 @@ import { LineChart, PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent } from 'echarts/components'
 import VChart from 'vue-echarts'
 import { chartMotion } from '../theme.js'
-import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
+import { onMounted, ref } from 'vue'
+import axios from 'axios'
+import staticNews from '../data/agriNews.json'
 use([CanvasRenderer, LineChart, PieChart, TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent])
 
 const days = ['06/11','06/12','06/13','06/14','06/15','06/16','06/17']
@@ -371,14 +349,22 @@ const guideItems = [
   { id:4, icon:'🍅', title:'番茄晚疫病预警', desc:'雨季来临前重点防控番茄晚疫病、早疫病和白粉病，注意通风降湿，及时清除病叶。', crop:'番茄', time:'6月全月', color:'#A67C3D' },
 ]
 
-// 防治效果数据
-const effectItems = [
-  { name: '稻瘟病', rate: 92, count: 48, trend: '↑ 较上月提升', rateColor: '#1F4A34', barColor: 'linear-gradient(90deg, #2F6A48, #1F4A34)' },
-  { name: '小麦条锈病', rate: 95, count: 56, trend: '↑ 显著提升', rateColor: '#1F4A34', barColor: 'linear-gradient(90deg, #2F6A48, #2F6A48)' },
-  { name: '玉米叶斑病', rate: 81, count: 29, trend: '↑ 提升6%', rateColor: '#6E8B74', barColor: 'linear-gradient(90deg, #3E6B52, #6E8B74)' },
-  { name: '棉铃虫', rate: 87, count: 35, trend: '→ 保持稳定', rateColor: '#A67C3D', barColor: 'linear-gradient(90deg, #C4A574, #A67C3D)' },
-  { name: '番茄晚疫病', rate: 78, count: 42, trend: '↓ 略降3%', rateColor: '#A67C3D', barColor: 'linear-gradient(90deg, #C4A574, #A67C3D)' },
-]
+const agriNews = ref(Array.isArray(staticNews.items) ? staticNews.items : [])
+const newsNote = ref('已核对稿件')
+
+onMounted(async () => {
+  try {
+    const r = await axios.get('/api/news', { timeout: 5000 })
+    const payload = r.data?.data || r.data || {}
+    const items = Array.isArray(payload.items) ? payload.items.filter(item => item && item.url && item.title) : []
+    if (items.length) {
+      agriNews.value = items
+      newsNote.value = payload.origin === 'live' ? '列表页同步' : '已核对稿件'
+    }
+  } catch {
+    newsNote.value = '已核对稿件'
+  }
+})
 
 // 农资价格数据（模拟河南市场均价）
 const priceItems = [
@@ -630,7 +616,7 @@ const cropPieOpt = {
 .wb-chip-icon { font-size: 14px; }
 
 /* ---- 统计卡片 ---- */
-.metrics-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 20px; }
+.metrics-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .metric-card {
   background: var(--bg-card); border: 1px solid var(--gray-200);
   border-radius: var(--radius-lg); padding: 18px 20px;
@@ -881,12 +867,12 @@ const cropPieOpt = {
 .tb-divider { width: 1px; height: 28px; background: var(--gray-200); }
 
 @media (max-width: 1100px) {
-  .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .metrics-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .row-3col { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
   .row-2col { grid-template-columns: 1fr; }
-  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
   .guide-grid { grid-template-columns: 1fr; }
   .wb-content { flex-direction: column; align-items: flex-start; }
   .wb-right { flex-wrap: wrap; }
@@ -897,7 +883,7 @@ const cropPieOpt = {
 }
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   margin-bottom: 18px;
   border-top: 1px solid #E0D6C8;
@@ -917,11 +903,43 @@ const cropPieOpt = {
 .gi-crop { font-size: 12px; color: #7C5A28; }
 .wc-condition { font-family: var(--serif); }
 .metric-card:hover { transform: none; box-shadow: none; }
+.agri-news-badge { background: var(--brand-50); color: var(--brand-300); }
+.agri-news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow: auto;
+}
+.agri-news-list li {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.agri-news-list li:last-child { border-bottom: none; }
+.agri-news-link {
+  display: inline-block;
+  min-height: 44px;
+  color: #1F4A34;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agri-news-link:active { color: #10281C; }
+.agri-news-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
 @media (max-width: 1100px) {
-  .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metrics-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
   .metrics-grid { grid-template-columns: 1fr 1fr; }
   .metric-card:nth-child(2n) { border-right: none; }
+  .metric-card:nth-child(5) { grid-column: 1 / -1; border-right: none; }
 }
 </style>

@@ -15,6 +15,7 @@ from api.diagnose_ai import router as dar
 from api.map_api import router as mr
 from api.knowledge import router as kr
 from api.history import router as hr
+from api.news import router as nr
 
 app = FastAPI(
     title="\u7530\u5b89\u667a\u8bc6\u00b7\u7a3c\u62a4\u667a\u773c",
@@ -34,6 +35,7 @@ app.include_router(dar)
 app.include_router(mr)
 app.include_router(kr)
 app.include_router(hr)
+app.include_router(nr)
 
 @app.get("/api/health")
 async def health():

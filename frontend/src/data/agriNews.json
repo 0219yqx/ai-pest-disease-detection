@@ -1,0 +1,83 @@
+{
+  "note": "只收录已经打开核对过标题的稿件。要换成别的报道，改对应的 title、date、source、url。不要填未核对的链接。",
+  "items": [
+    {
+      "title": "新乡市实现小麦、玉米、白菜一年三熟",
+      "date": "2026-12-04",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/scdt/202612/t20261204_8888522.htm"
+    },
+    {
+      "title": "河南淮滨：农技下沉田间 精准管护80万亩弱筋小麦安全越冬",
+      "date": "2026-12-03",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/scdt/202612/t20261203_8888245.htm"
+    },
+    {
+      "title": "农业农村部部署推进小麦油菜冬前田管",
+      "date": "2026-12-01",
+      "source": "农业农村部",
+      "url": "https://www.moa.gov.cn/xw/zwdt/202612/t20261201_6489888.htm"
+    },
+    {
+      "title": "全国小麦冬前田管现场推进会在江苏召开",
+      "date": "2026-11-27",
+      "source": "农业农村部",
+      "url": "https://www.moa.gov.cn/xw/zwdt/202611/t20261127_6489823.htm"
+    },
+    {
+      "title": "全国农业安全生产培训班在河南洛阳举办",
+      "date": "2026-11-23",
+      "source": "农业农村部",
+      "url": "https://www.moa.gov.cn/xw/zwdt/202611/t20261123_6489690.htm"
+    },
+    {
+      "title": "全国油菜冬前管理暨大面积单产提升现场会在江西召开",
+      "date": "2026-11-17",
+      "source": "农业农村部",
+      "url": "https://www.moa.gov.cn/xw/zwdt/202611/t20261117_6489503.htm"
+    },
+    {
+      "title": "小麦冬前田管保安全越冬技术意见",
+      "date": "2026-11-12",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/nszd/202611/t20261112_8883420.htm"
+    },
+    {
+      "title": "当前水稻稻飞虱防控技术指导意见",
+      "date": "2026-09-15",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202609/t20260915_8871351.htm"
+    },
+    {
+      "title": "鄂尔多斯市农作物病虫害监测预警能力迈上新台阶",
+      "date": "2026-05-21",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202605/t20260521_8838185.htm"
+    },
+    {
+      "title": "全国农技中心关于加强小麦中后期重大病虫害防控工作的通知",
+      "date": "2026-04-28",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202604/t20260428_8832031.htm"
+    },
+    {
+      "title": "油菜菌核病发生趋势预报",
+      "date": "2026-03-27",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202603/t20260327_8823210.htm"
+    },
+    {
+      "title": "2026年全国油菜重大病虫害发生趋势预报",
+      "date": "2026-03-02",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202603/t20260302_8815881.htm"
+    },
+    {
+      "title": "2026年全国玉米重大病虫害发生趋势预报",
+      "date": "2026-01-26",
+      "source": "中国农业农村信息网",
+      "url": "https://www.agri.cn/sc/zxjc/zwbch/202601/t20260126_8806456.htm"
+    }
+  ]
+}
