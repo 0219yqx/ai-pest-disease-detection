@@ -1,0 +1,664 @@
+{
+  "樱桃健康": {
+    "title": "大樱桃栽培技术",
+    "bvid": "BV19h4y1h7cy",
+    "url": "https://www.bilibili.com/video/BV19h4y1h7cy",
+    "kind": "healthy"
+  },
+  "樱桃白粉病": {
+    "title": "樱桃白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%A8%B1%E6%A1%83%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "樱桃白粉病_严重": {
+    "title": "樱桃白粉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%A8%B1%E6%A1%83%E7%99%BD%E7%B2%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "玉米健康": {
+    "title": "夏玉米绿色高产高效栽培技术【农业大讲堂】",
+    "bvid": "BV1W4421o7hR",
+    "url": "https://www.bilibili.com/video/BV1W4421o7hR",
+    "kind": "healthy"
+  },
+  "玉米叶斑病_轻": {
+    "title": "泽仁久美-玉米小斑病玉米小斑病",
+    "bvid": "BV1uZ421t7zr",
+    "url": "https://www.bilibili.com/video/BV1uZ421t7zr",
+    "kind": "disease"
+  },
+  "玉米叶斑病": {
+    "title": "泽仁久美-玉米小斑病玉米小斑病",
+    "bvid": "BV1uZ421t7zr",
+    "url": "https://www.bilibili.com/video/BV1uZ421t7zr",
+    "kind": "disease"
+  },
+  "玉米叶斑病_重": {
+    "title": "泽仁久美-玉米小斑病玉米小斑病",
+    "bvid": "BV1uZ421t7zr",
+    "url": "https://www.bilibili.com/video/BV1uZ421t7zr",
+    "kind": "disease"
+  },
+  "玉米灰斑病": {
+    "title": "如何防治玉米病害（4）灰斑病",
+    "bvid": "BV1G54y1D7k5",
+    "url": "https://www.bilibili.com/video/BV1G54y1D7k5",
+    "kind": "disease"
+  },
+  "玉米锈病_轻": {
+    "title": "玉米锈病的识别与防治",
+    "bvid": "BV1Za2BYtEJV",
+    "url": "https://www.bilibili.com/video/BV1Za2BYtEJV",
+    "kind": "disease"
+  },
+  "玉米锈病": {
+    "title": "玉米锈病的识别与防治",
+    "bvid": "BV1Za2BYtEJV",
+    "url": "https://www.bilibili.com/video/BV1Za2BYtEJV",
+    "kind": "disease"
+  },
+  "玉米锈病_重": {
+    "title": "玉米锈病的识别与防治",
+    "bvid": "BV1Za2BYtEJV",
+    "url": "https://www.bilibili.com/video/BV1Za2BYtEJV",
+    "kind": "disease"
+  },
+  "玉米健康_2": {
+    "title": "夏玉米绿色高产高效栽培技术【农业大讲堂】",
+    "bvid": "BV1W4421o7hR",
+    "url": "https://www.bilibili.com/video/BV1W4421o7hR",
+    "kind": "healthy"
+  },
+  "水稻褐斑病_轻": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻褐斑病": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻褐斑病_重": {
+    "title": "水稻褐斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E8%A4%90%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病_轻": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻锈病_重": {
+    "title": "水稻锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "水稻叶枯病_轻": {
+    "title": "水稻白叶枯病，月公子二月分享水稻病虫害防治",
+    "bvid": "BV1mn4y1X7Ju",
+    "url": "https://www.bilibili.com/video/BV1mn4y1X7Ju",
+    "kind": "disease"
+  },
+  "水稻叶枯病": {
+    "title": "水稻白叶枯病，月公子二月分享水稻病虫害防治",
+    "bvid": "BV1mn4y1X7Ju",
+    "url": "https://www.bilibili.com/video/BV1mn4y1X7Ju",
+    "kind": "disease"
+  },
+  "水稻叶枯病_重": {
+    "title": "水稻白叶枯病，月公子二月分享水稻病虫害防治",
+    "bvid": "BV1mn4y1X7Ju",
+    "url": "https://www.bilibili.com/video/BV1mn4y1X7Ju",
+    "kind": "disease"
+  },
+  "苹果健康": {
+    "title": "苹果种植 苹果的种植技术 全套技术教学",
+    "bvid": "BV1a4411X7uW",
+    "url": "https://www.bilibili.com/video/BV1a4411X7uW",
+    "kind": "healthy"
+  },
+  "苹果赤霉病": {
+    "title": "苹果赤霉病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8B%B9%E6%9E%9C%E8%B5%A4%E9%9C%89%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "葡萄健康": {
+    "title": "红提葡萄种植技术",
+    "bvid": "BV1jXdNBmE5q",
+    "url": "https://www.bilibili.com/video/BV1jXdNBmE5q",
+    "kind": "healthy"
+  },
+  "葡萄黑痘病_轻": {
+    "title": "葡萄病害傻傻分不清？视频教你辨别炭疽病与黑痘病",
+    "bvid": "BV1d7421Z7Eg",
+    "url": "https://www.bilibili.com/video/BV1d7421Z7Eg",
+    "kind": "disease"
+  },
+  "葡萄黑痘病": {
+    "title": "葡萄病害傻傻分不清？视频教你辨别炭疽病与黑痘病",
+    "bvid": "BV1d7421Z7Eg",
+    "url": "https://www.bilibili.com/video/BV1d7421Z7Eg",
+    "kind": "disease"
+  },
+  "葡萄黑痘病_中": {
+    "title": "葡萄病害傻傻分不清？视频教你辨别炭疽病与黑痘病",
+    "bvid": "BV1d7421Z7Eg",
+    "url": "https://www.bilibili.com/video/BV1d7421Z7Eg",
+    "kind": "disease"
+  },
+  "葡萄黑痘病_重": {
+    "title": "葡萄病害傻傻分不清？视频教你辨别炭疽病与黑痘病",
+    "bvid": "BV1d7421Z7Eg",
+    "url": "https://www.bilibili.com/video/BV1d7421Z7Eg",
+    "kind": "disease"
+  },
+  "葡萄霜霉病_轻": {
+    "title": "【宾川农事】葡萄霜霉病危害及防治方式！",
+    "bvid": "BV1xz421i7Tj",
+    "url": "https://www.bilibili.com/video/BV1xz421i7Tj",
+    "kind": "disease"
+  },
+  "葡萄霜霉病": {
+    "title": "【宾川农事】葡萄霜霉病危害及防治方式！",
+    "bvid": "BV1xz421i7Tj",
+    "url": "https://www.bilibili.com/video/BV1xz421i7Tj",
+    "kind": "disease"
+  },
+  "葡萄霜霉病_重": {
+    "title": "【宾川农事】葡萄霜霉病危害及防治方式！",
+    "bvid": "BV1xz421i7Tj",
+    "url": "https://www.bilibili.com/video/BV1xz421i7Tj",
+    "kind": "disease"
+  },
+  "葡萄健康_2": {
+    "title": "红提葡萄种植技术",
+    "bvid": "BV1jXdNBmE5q",
+    "url": "https://www.bilibili.com/video/BV1jXdNBmE5q",
+    "kind": "healthy"
+  },
+  "柑橘黄龙病_早期": {
+    "title": "柑橘黄龙病简介及防治",
+    "bvid": "BV1gy4y1C7EL",
+    "url": "https://www.bilibili.com/video/BV1gy4y1C7EL",
+    "kind": "disease"
+  },
+  "柑橘黄龙病": {
+    "title": "柑橘黄龙病简介及防治",
+    "bvid": "BV1gy4y1C7EL",
+    "url": "https://www.bilibili.com/video/BV1gy4y1C7EL",
+    "kind": "disease"
+  },
+  "柑橘黄龙病_严重": {
+    "title": "柑橘黄龙病简介及防治",
+    "bvid": "BV1gy4y1C7EL",
+    "url": "https://www.bilibili.com/video/BV1gy4y1C7EL",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_轻": {
+    "title": "【柑橘种植】病害-疮痂病的识别与生态防控技术",
+    "bvid": "BV1KD4y1U7LU",
+    "url": "https://www.bilibili.com/video/BV1KD4y1U7LU",
+    "kind": "disease"
+  },
+  "柑橘疮痂病": {
+    "title": "【柑橘种植】病害-疮痂病的识别与生态防控技术",
+    "bvid": "BV1KD4y1U7LU",
+    "url": "https://www.bilibili.com/video/BV1KD4y1U7LU",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_中": {
+    "title": "【柑橘种植】病害-疮痂病的识别与生态防控技术",
+    "bvid": "BV1KD4y1U7LU",
+    "url": "https://www.bilibili.com/video/BV1KD4y1U7LU",
+    "kind": "disease"
+  },
+  "柑橘疮痂病_重": {
+    "title": "【柑橘种植】病害-疮痂病的识别与生态防控技术",
+    "bvid": "BV1KD4y1U7LU",
+    "url": "https://www.bilibili.com/video/BV1KD4y1U7LU",
+    "kind": "disease"
+  },
+  "玉米健康_3": {
+    "title": "夏玉米绿色高产高效栽培技术【农业大讲堂】",
+    "bvid": "BV1W4421o7hR",
+    "url": "https://www.bilibili.com/video/BV1W4421o7hR",
+    "kind": "healthy"
+  },
+  "玉米灰斑病_严重": {
+    "title": "如何防治玉米病害（4）灰斑病",
+    "bvid": "BV1G54y1D7k5",
+    "url": "https://www.bilibili.com/video/BV1G54y1D7k5",
+    "kind": "disease"
+  },
+  "玉米灰斑病_轻微": {
+    "title": "如何防治玉米病害（4）灰斑病",
+    "bvid": "BV1G54y1D7k5",
+    "url": "https://www.bilibili.com/video/BV1G54y1D7k5",
+    "kind": "disease"
+  },
+  "草莓健康": {
+    "title": "从零开始种草莓，让你从9月份吃草莓吃到明年六月份",
+    "bvid": "BV17Z421K7Mw",
+    "url": "https://www.bilibili.com/video/BV17Z421K7Mw",
+    "kind": "healthy"
+  },
+  "草莓早疫病_轻": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓早疫病": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓早疫病_重": {
+    "title": "草莓早疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%97%A9%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病_轻": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "草莓晚疫病_重": {
+    "title": "草莓晚疫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%8D%89%E8%8E%93%E6%99%9A%E7%96%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "番茄健康": {
+    "title": "智慧知农-番茄栽培技术及常见病害与防治",
+    "bvid": "BV1534y197Kc",
+    "url": "https://www.bilibili.com/video/BV1534y197Kc",
+    "kind": "healthy"
+  },
+  "番茄晚疫病_轻": {
+    "title": "番茄晚疫病防治技术",
+    "bvid": "BV17Fpe6DEiH",
+    "url": "https://www.bilibili.com/video/BV17Fpe6DEiH",
+    "kind": "disease"
+  },
+  "番茄晚疫病": {
+    "title": "番茄晚疫病防治技术",
+    "bvid": "BV17Fpe6DEiH",
+    "url": "https://www.bilibili.com/video/BV17Fpe6DEiH",
+    "kind": "disease"
+  },
+  "番茄晚疫病_重": {
+    "title": "番茄晚疫病防治技术",
+    "bvid": "BV17Fpe6DEiH",
+    "url": "https://www.bilibili.com/video/BV17Fpe6DEiH",
+    "kind": "disease"
+  },
+  "番茄健康_2": {
+    "title": "智慧知农-番茄栽培技术及常见病害与防治",
+    "bvid": "BV1534y197Kc",
+    "url": "https://www.bilibili.com/video/BV1534y197Kc",
+    "kind": "healthy"
+  },
+  "番茄白粉病_轻": {
+    "title": "番茄篇(11)结果期的番茄得白粉病了怎么办",
+    "bvid": "BV1iB4y127iK",
+    "url": "https://www.bilibili.com/video/BV1iB4y127iK",
+    "kind": "disease"
+  },
+  "番茄白粉病": {
+    "title": "番茄篇(11)结果期的番茄得白粉病了怎么办",
+    "bvid": "BV1iB4y127iK",
+    "url": "https://www.bilibili.com/video/BV1iB4y127iK",
+    "kind": "disease"
+  },
+  "番茄白粉病_重": {
+    "title": "番茄篇(11)结果期的番茄得白粉病了怎么办",
+    "bvid": "BV1iB4y127iK",
+    "url": "https://www.bilibili.com/video/BV1iB4y127iK",
+    "kind": "disease"
+  },
+  "番茄细菌病": {
+    "title": "番茄溃疡病防治办法",
+    "bvid": "BV1S8411V7SN",
+    "url": "https://www.bilibili.com/video/BV1S8411V7SN",
+    "kind": "disease"
+  },
+  "番茄健康_3": {
+    "title": "智慧知农-番茄栽培技术及常见病害与防治",
+    "bvid": "BV1534y197Kc",
+    "url": "https://www.bilibili.com/video/BV1534y197Kc",
+    "kind": "healthy"
+  },
+  "番茄早疫病_轻": {
+    "title": "番茄早疫病的症状与防治",
+    "bvid": "BV1EY8CzyEVd",
+    "url": "https://www.bilibili.com/video/BV1EY8CzyEVd",
+    "kind": "disease"
+  },
+  "番茄早疫病": {
+    "title": "番茄早疫病的症状与防治",
+    "bvid": "BV1EY8CzyEVd",
+    "url": "https://www.bilibili.com/video/BV1EY8CzyEVd",
+    "kind": "disease"
+  },
+  "番茄早疫病_重": {
+    "title": "番茄早疫病的症状与防治",
+    "bvid": "BV1EY8CzyEVd",
+    "url": "https://www.bilibili.com/video/BV1EY8CzyEVd",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_早期": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_严重": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "黄瓜健康": {
+    "title": "黄瓜的栽培种植技术黄瓜栽培技术 高产黄瓜栽培技术",
+    "bvid": "BV1Ht411x7vu",
+    "url": "https://www.bilibili.com/video/BV1Ht411x7vu",
+    "kind": "healthy"
+  },
+  "黄瓜白粉病": {
+    "title": "黄瓜白粉病防治与管理",
+    "bvid": "BV1hQ4y1o7QA",
+    "url": "https://www.bilibili.com/video/BV1hQ4y1o7QA",
+    "kind": "disease"
+  },
+  "黄瓜细菌性叶斑病": {
+    "title": "农业科普《黄瓜常见病害-细菌性角斑病防治》",
+    "bvid": "BV1XB1SzbEz1",
+    "url": "https://www.bilibili.com/video/BV1XB1SzbEz1",
+    "kind": "disease"
+  },
+  "黄瓜健康_2": {
+    "title": "黄瓜的栽培种植技术黄瓜栽培技术 高产黄瓜栽培技术",
+    "bvid": "BV1Ht411x7vu",
+    "url": "https://www.bilibili.com/video/BV1Ht411x7vu",
+    "kind": "healthy"
+  },
+  "玉米健康_4": {
+    "title": "夏玉米绿色高产高效栽培技术【农业大讲堂】",
+    "bvid": "BV1W4421o7hR",
+    "url": "https://www.bilibili.com/video/BV1W4421o7hR",
+    "kind": "healthy"
+  },
+  "玉米健康_5": {
+    "title": "夏玉米绿色高产高效栽培技术【农业大讲堂】",
+    "bvid": "BV1W4421o7hR",
+    "url": "https://www.bilibili.com/video/BV1W4421o7hR",
+    "kind": "healthy"
+  },
+  "番茄健康_4": {
+    "title": "智慧知农-番茄栽培技术及常见病害与防治",
+    "bvid": "BV1534y197Kc",
+    "url": "https://www.bilibili.com/video/BV1534y197Kc",
+    "kind": "healthy"
+  },
+  "番茄健康_5": {
+    "title": "智慧知农-番茄栽培技术及常见病害与防治",
+    "bvid": "BV1534y197Kc",
+    "url": "https://www.bilibili.com/video/BV1534y197Kc",
+    "kind": "healthy"
+  },
+  "番茄黄化曲叶病毒_中期": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒_后期": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "未知类别": null,
+  "马铃薯早疫病": {
+    "title": "马铃薯早疫病发病规律及防治方法",
+    "bvid": "BV1eAVaeMEHc",
+    "url": "https://www.bilibili.com/video/BV1eAVaeMEHc",
+    "kind": "disease"
+  },
+  "马铃薯晚疫病": {
+    "title": "马铃薯晚疫病的发生与防治",
+    "bvid": "BV1wS4y1X7rM",
+    "url": "https://www.bilibili.com/video/BV1wS4y1X7rM",
+    "kind": "disease"
+  },
+  "马铃薯健康": {
+    "title": "《马铃薯的种植方法》 马铃薯种植全攻略｜种薯处理、培土摘芽、追肥浇水技巧｜家庭菜园高产土豆必看",
+    "bvid": "BV1MkN6eNECG",
+    "url": "https://www.bilibili.com/video/BV1MkN6eNECG",
+    "kind": "healthy"
+  },
+  "水稻稻瘟病": {
+    "title": "水稻稻瘟病识别与防治",
+    "bvid": "BV1FpAzeGEpF",
+    "url": "https://www.bilibili.com/video/BV1FpAzeGEpF",
+    "kind": "disease"
+  },
+  "稻瘟病": {
+    "title": "水稻稻瘟病识别与防治",
+    "bvid": "BV1FpAzeGEpF",
+    "url": "https://www.bilibili.com/video/BV1FpAzeGEpF",
+    "kind": "disease"
+  },
+  "稻飞虱": {
+    "title": "稻飞虱的防治方法与技巧",
+    "bvid": "BV15f4y1g7ei",
+    "url": "https://www.bilibili.com/video/BV15f4y1g7ei",
+    "kind": "disease"
+  },
+  "水稻纹枯病": {
+    "title": "水稻纹枯病讲解 周航",
+    "bvid": "BV1DP4y1R76N",
+    "url": "https://www.bilibili.com/video/BV1DP4y1R76N",
+    "kind": "disease"
+  },
+  "纹枯病": {
+    "title": "水稻纹枯病讲解 周航",
+    "bvid": "BV1DP4y1R76N",
+    "url": "https://www.bilibili.com/video/BV1DP4y1R76N",
+    "kind": "disease"
+  },
+  "稻曲病": {
+    "title": "水稻稻曲病的危害及预防防治措施",
+    "bvid": "BV1vQ4y1B72B",
+    "url": "https://www.bilibili.com/video/BV1vQ4y1B72B",
+    "kind": "disease"
+  },
+  "二化螟": {
+    "title": "二化螟形态学识别及防治技术",
+    "bvid": "BV1TvcEedErN",
+    "url": "https://www.bilibili.com/video/BV1TvcEedErN",
+    "kind": "disease"
+  },
+  "稻纵卷叶螟": {
+    "title": "稻纵卷叶螟形态学识别及防治技术",
+    "bvid": "BV1macEeoEDv",
+    "url": "https://www.bilibili.com/video/BV1macEeoEDv",
+    "kind": "disease"
+  },
+  "水稻恶苗病": {
+    "title": "水稻常见病害，难倒多少英雄汉？  常见病害——恶苗病",
+    "bvid": "BV1TT411v7jL",
+    "url": "https://www.bilibili.com/video/BV1TT411v7jL",
+    "kind": "disease"
+  },
+  "水稻白叶枯病": {
+    "title": "水稻白叶枯病，月公子二月分享水稻病虫害防治",
+    "bvid": "BV1mn4y1X7Ju",
+    "url": "https://www.bilibili.com/video/BV1mn4y1X7Ju",
+    "kind": "disease"
+  },
+  "小麦条锈病": {
+    "title": "小麦条锈病",
+    "bvid": "BV1Ca4y1p7rv",
+    "url": "https://www.bilibili.com/video/BV1Ca4y1p7rv",
+    "kind": "disease"
+  },
+  "小麦白粉病": {
+    "title": "『叶老师农技课堂』小麦白粉病的防治#叶雨时光#",
+    "bvid": "BV1b7411X7To",
+    "url": "https://www.bilibili.com/video/BV1b7411X7To",
+    "kind": "disease"
+  },
+  "小麦赤霉病": {
+    "title": "小麦赤霉病简介及其防治",
+    "bvid": "BV1Fz4y1f7ao",
+    "url": "https://www.bilibili.com/video/BV1Fz4y1f7ao",
+    "kind": "disease"
+  },
+  "小麦纹枯病": {
+    "title": "小麦纹枯病，要不要防治？",
+    "bvid": "BV1E64y1D7Ld",
+    "url": "https://www.bilibili.com/video/BV1E64y1D7Ld",
+    "kind": "disease"
+  },
+  "玉米大斑病": {
+    "title": "玉米大斑病，严重玉米可减产50%以上，教农民朋友如何区分大斑病",
+    "bvid": "BV1iP4y1S7TU",
+    "url": "https://www.bilibili.com/video/BV1iP4y1S7TU",
+    "kind": "disease"
+  },
+  "玉米螟": {
+    "title": "【科技小院大讲堂】玉米螟的形态特征和防治方法",
+    "bvid": "BV1KW4y1e7SY",
+    "url": "https://www.bilibili.com/video/BV1KW4y1e7SY",
+    "kind": "disease"
+  },
+  "玉米茎腐病": {
+    "title": "玉米茎腐病，怎样防治效果好",
+    "bvid": "BV1ik4y1D7N9",
+    "url": "https://www.bilibili.com/video/BV1ik4y1D7N9",
+    "kind": "disease"
+  },
+  "番茄黄化曲叶病毒病": {
+    "title": "番茄黄化曲叶病毒防控技术",
+    "bvid": "BV1Zi4y1c7Rf",
+    "url": "https://www.bilibili.com/video/BV1Zi4y1c7Rf",
+    "kind": "disease"
+  },
+  "棉铃虫": {
+    "title": "棉铃虫综合防治技术",
+    "bvid": "BV1ZEq6YkEk3",
+    "url": "https://www.bilibili.com/video/BV1ZEq6YkEk3",
+    "kind": "disease"
+  },
+  "棉花枯萎病": {
+    "title": "棉花枯萎病  黄萎病综合防治技术",
+    "bvid": "BV1cQV8zTEAx",
+    "url": "https://www.bilibili.com/video/BV1cQV8zTEAx",
+    "kind": "disease"
+  },
+  "棉花黄萎病": {
+    "title": "棉花枯萎病  黄萎病综合防治技术",
+    "bvid": "BV1cQV8zTEAx",
+    "url": "https://www.bilibili.com/video/BV1cQV8zTEAx",
+    "kind": "disease"
+  },
+  "大豆根腐病": {
+    "title": "大豆根腐病及其绿色防控技术研究进展",
+    "bvid": "BV1AT1eB1Eh6",
+    "url": "https://www.bilibili.com/video/BV1AT1eB1Eh6",
+    "kind": "disease"
+  },
+  "花生叶斑病": {
+    "title": "花生种植者必看：叶斑病防治技巧与实战",
+    "bvid": "BV1xZ36e1E8c",
+    "url": "https://www.bilibili.com/video/BV1xZ36e1E8c",
+    "kind": "disease"
+  },
+  "花生白绢病": {
+    "title": "高温高湿下，花生白绢病如何应对",
+    "bvid": "BV1s28SeSEgh",
+    "url": "https://www.bilibili.com/video/BV1s28SeSEgh",
+    "kind": "disease"
+  },
+  "油菜菌核病": {
+    "title": "春季油菜菌核病的症状与防治",
+    "bvid": "BV1Lv4y1s7vN",
+    "url": "https://www.bilibili.com/video/BV1Lv4y1s7vN",
+    "kind": "disease"
+  },
+  "地老虎": {
+    "title": "【科技小院大讲堂】地老虎的危害和防治方法",
+    "bvid": "BV1RW4y1Y7fC",
+    "url": "https://www.bilibili.com/video/BV1RW4y1Y7fC",
+    "kind": "disease"
+  },
+  "红蜘蛛": {
+    "title": "菜园有了红蜘蛛，科学综合防治！",
+    "bvid": "BV1Ue4y1s7cB",
+    "url": "https://www.bilibili.com/video/BV1Ue4y1s7cB",
+    "kind": "disease"
+  },
+  "甘薯黑斑病": {
+    "title": "红薯黑斑病症状及防治方法",
+    "bvid": "BV1rBcUeNEmp",
+    "url": "https://www.bilibili.com/video/BV1rBcUeNEmp",
+    "kind": "disease"
+  },
+  "水稻干尖线虫病": {
+    "title": "水稻干尖线虫病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%A8%BB%E5%B9%B2%E5%B0%96%E7%BA%BF%E8%99%AB%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "小麦叶锈病": {
+    "title": "小麦叶锈病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E5%B0%8F%E9%BA%A6%E5%8F%B6%E9%94%88%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "小麦根腐病": {
+    "title": "小麦根腐病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E5%B0%8F%E9%BA%A6%E6%A0%B9%E8%85%90%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "小麦吸浆虫": {
+    "title": "小麦吸浆虫：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E5%B0%8F%E9%BA%A6%E5%90%B8%E6%B5%86%E8%99%AB%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "大豆蚜虫": {
+    "title": "大豆蚜虫：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E5%A4%A7%E8%B1%86%E8%9A%9C%E8%99%AB%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "大豆紫斑病": {
+    "title": "大豆紫斑病：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E5%A4%A7%E8%B1%86%E7%B4%AB%E6%96%91%E7%97%85%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "蚜虫": {
+    "title": "蚜虫：发病原因与防治方法",
+    "url": "https://search.bilibili.com/all?keyword=%E8%9A%9C%E8%99%AB%20%E5%8F%91%E7%97%85%E5%8E%9F%E5%9B%A0%20%E9%98%B2%E6%B2%BB",
+    "kind": "disease"
+  },
+  "非农作物": null,
+  "非植物": null,
+  "无关图片": null,
+  "other": null,
+  "其他": null
+}

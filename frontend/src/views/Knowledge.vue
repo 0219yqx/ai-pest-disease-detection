@@ -46,7 +46,11 @@
         <tbody>
           <template v-for="item in pagedItems" :key="item.name">
             <tr class="kg-row" :class="{ expanded: expandedRow === item.name }" @click="openDetail(item)">
-              <td class="td-name"><span class="name-dot" :style="{ background: getCropColor(item.crop) }"></span><span class="name-text">{{ item.name }}</span></td>
+              <td class="td-name">
+                <span class="name-dot" :style="{ background: getCropColor(item.crop) }"></span>
+                <span class="name-text">{{ item.name }}</span>
+                <ExplainerVideoLink :name="item.name" variant="inline" />
+              </td>
               <td><span class="type-tag" :class="item.type==='病害'?'tag-disease':'tag-pest'">{{ item.type }}</span></td>
               <td><span class="crop-tag">{{ item.crop }}</span></td>
               <td class="td-sci">{{ item.sci }}</td>
@@ -93,7 +97,11 @@
     <div v-if="viewType==='card'" class="kg-card-grid">
       <div v-for="item in pagedItems" :key="item.name" class="pest-card" @click="openDetail(item)">
         <div class="pc-header" :style="{ borderLeftColor: getCropColor(item.crop) }">
-          <div class="pc-top"><span class="pc-name">{{ item.name }}</span><span class="type-tag" :class="item.type==='病害'?'tag-disease':'tag-pest'">{{ item.type }}</span></div>
+          <div class="pc-top">
+            <span class="pc-name">{{ item.name }}</span>
+            <span class="type-tag" :class="item.type==='病害'?'tag-disease':'tag-pest'">{{ item.type }}</span>
+          </div>
+          <ExplainerVideoLink :name="item.name" variant="inline" />
           <div class="pc-sci">{{ item.sci }}</div>
           <div class="pc-tags"><span class="crop-tag">{{ item.crop }}</span><span class="season-tag">{{ item.season }}</span></div>
         </div>
@@ -115,8 +123,11 @@
               <span class="mp-crop">{{ detailItem.crop }}</span>
               <span class="mp-season">{{ detailItem.season }}</span>
             </div>
-            <h2 class="mp-title">{{ detailItem.name }}</h2>
+            <h2 class="mp-title">
+              <ExplainerVideoLink :name="detailItem.name" variant="name" />
+            </h2>
             <p class="mp-sci">{{ detailItem.sci }}</p>
+            <ExplainerVideoLink :name="detailItem.name" variant="caption" />
             <button class="mp-close" @click="detailItem=null">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -236,6 +247,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { PEST_KNOWLEDGE, CROP_COLOR_MAP } from '../data/knowledgeData.js'
+import ExplainerVideoLink from '../components/ExplainerVideoLink.vue'
 
 const router = useRouter()
 
@@ -459,7 +471,7 @@ onMounted(async () => {
 .pest-card:hover { border-color: var(--brand-300); box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .pest-card:hover::after { left: 130%; }
 .pc-header { padding: 14px; border-left: 4px solid var(--brand-600); position: relative; z-index: 2; }
-.pc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.pc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 0; flex-wrap: wrap; }
 .pc-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
 .pc-sci { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; font-style: italic; }
 .pc-tags { display: flex; gap: 6px; }
@@ -489,6 +501,7 @@ onMounted(async () => {
   padding: 22px 24px 16px; border-bottom: 1px solid var(--gray-100); position: relative;
   background: linear-gradient(135deg, var(--gray-50), var(--brand-50));
   overflow: hidden;
+  flex-shrink: 0;
 }
 .mp-header::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
@@ -500,7 +513,7 @@ onMounted(async () => {
 .mp-pest { background: var(--amber-soft); color: var(--amber); }
 .mp-crop { font-size: 12px; color: var(--text-secondary); background: var(--gray-100); padding: 2px 8px; border-radius: 6px; }
 .mp-season { font-size: 12px; color: var(--text-secondary); background: var(--gray-100); padding: 2px 8px; border-radius: 6px; }
-.mp-title { font-size: 24px; font-weight: 800; color: var(--text-primary); margin: 0; }
+.mp-title { font-size: 24px; font-weight: 800; color: var(--text-primary); margin: 0; padding-right: 36px; }
 .mp-sci { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; font-style: italic; }
 .mp-close {
   position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;

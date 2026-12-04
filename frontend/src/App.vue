@@ -59,6 +59,8 @@
       </main>
     </div>
 
+    <ExplainerVideoPlayer />
+
     <nav class="dock" aria-label="主导航">
       <router-link v-for="item in dock" :key="item.path" :to="item.path" class="dock-link" active-class="is-on">
         <span class="nav-icon" v-html="item.icon"></span>
@@ -70,6 +72,7 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import ExplainerVideoPlayer from './components/ExplainerVideoPlayer.vue'
 
 const clock = ref('00:00:00')
 const dateStr = ref('')
