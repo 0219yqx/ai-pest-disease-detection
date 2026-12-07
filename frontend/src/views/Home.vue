@@ -4,7 +4,7 @@
       <p class="mast-place">河南植保值班</p>
       <h1>{{ greeting }}</h1>
       <p class="mast-lead">稼护慧眼 · {{ today }}</p>
-      <p class="mast-note">郑州 28°，风速低，适合上午 10 点前施药。本周注意防暑。大小麦进入收割期。</p>
+      <p class="mast-note">{{ mastNote }}</p>
     </header>
     <div class="sheet">
     <!-- 统计 -->
@@ -109,30 +109,43 @@
       <div class="card weather-box animate-fade-in" style="animation-delay: 480ms">
         <div class="section-header">
           <span class="section-title">农事气象</span>
-          <span class="section-badge">郑州 · 今日</span>
+          <span class="section-badge" :class="weatherStatus === 'error' ? 'weather-badge-error' : ''">{{ weatherBadge }}</span>
         </div>
-        <div class="weather-content">
+        <label class="home-region weather-region">
+          <span>地区</span>
+          <select v-model="weatherRegion" aria-label="农事气象地区">
+            <option v-for="region in weatherRegions" :key="region" :value="region">{{ region }}</option>
+          </select>
+        </label>
+        <p v-if="weatherStatus === 'loading'" class="weather-state" aria-live="polite">正在获取{{ weatherRegion }}实况…</p>
+        <p v-else-if="weatherStatus === 'error'" class="weather-state weather-error" role="alert">{{ weatherError }}</p>
+        <div v-else-if="weather" class="weather-content">
           <div class="wc-main">
-            <div class="wc-temp">28°</div>
+            <div class="wc-temp">{{ weather.current.temperature_c }}°</div>
             <div class="wc-desc">
-              <div class="wc-condition">晴转多云</div>
-              <div class="wc-detail">湿度 62% · 东南风 3级</div>
+              <div class="wc-condition">{{ weather.current.condition }}</div>
+              <div class="wc-detail">湿度 {{ weather.current.humidity_pct }}% · {{ weather.current.wind_text }} · {{ weather.current.wind_speed_ms }} m/s</div>
+              <div class="wc-detail">降水 {{ weather.current.precipitation_mm }} mm</div>
             </div>
           </div>
           <div class="wc-forecast">
-            <div class="wf-item" v-for="d in weatherDays" :key="d.day">
-              <div class="wf-day">{{ d.day }}</div>
-              <div class="wf-icon">{{ d.icon }}</div>
+            <div class="wf-item" v-for="d in weather.daily" :key="d.date">
+              <div class="wf-day">{{ d.label }}</div>
+              <div class="wf-icon">{{ d.condition }}</div>
               <div class="wf-temps">
-                <span class="wf-high">{{ d.high }}°</span>
-                <span class="wf-low">/{{ d.low }}°</span>
+                <span class="wf-high">{{ d.high_c }}°</span>
+                <span class="wf-low">/{{ d.low_c }}°</span>
               </div>
+              <div class="wf-precip">{{ d.precipitation_mm }} mm</div>
             </div>
           </div>
           <div class="wc-advice">
-            <div class="wa-icon"></div>
-            <div class="wa-text">适宜田间施药，风速较低，药液不易飘移。建议上午10点前或下午4点后喷施。</div>
+            <div class="wa-text">{{ weather.advice }}</div>
           </div>
+          <p class="weather-source">
+            数据来源：<a :href="weather.source_url" target="_blank" rel="noopener noreferrer">{{ weather.source }}</a>
+            <span v-if="weather.observed_at"> · 观测 {{ weather.observed_at }}</span>
+          </p>
         </div>
       </div>
     </div>
@@ -322,7 +335,7 @@ import { LineChart, PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent, GridComponent, MarkLineComponent, MarkPointComponent } from 'echarts/components'
 import VChart from 'vue-echarts'
 import { chartMotion } from '../theme.js'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import axios from 'axios'
 import staticNews from '../data/agriNews.json'
 import { REGIONS, getChartSlice } from '../data/henanChartDemo.js'
@@ -333,12 +346,51 @@ const today = now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDa
 const hour = now.getHours()
 const greeting = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
 
-const weatherDays = [
-  { day: '明天', icon: '多云', high: 30, low: 21 },
-  { day: '周四', icon: '晴', high: 32, low: 22 },
-  { day: '周五', icon: '小雨', high: 26, low: 19 },
-  { day: '周六', icon: '晴', high: 29, low: 20 },
-]
+const weatherRegions = REGIONS.filter((region) => region !== '全省')
+const weatherRegion = ref(weatherRegions.includes('郑州市') ? '郑州市' : weatherRegions[0])
+const weather = ref(null)
+const weatherStatus = ref('loading')
+const weatherError = ref('')
+let weatherSeq = 0
+
+const weatherBadge = computed(() => {
+  if (weatherStatus.value === 'ready') return 'Open-Meteo'
+  if (weatherStatus.value === 'error') return '获取失败'
+  return '读取中'
+})
+
+const mastNote = computed(() => {
+  if (weatherStatus.value === 'loading') return `正在读取${weatherRegion.value}的实况气象。`
+  if (weatherStatus.value === 'error') return weatherError.value
+  const current = weather.value && weather.value.current
+  if (!current) return ''
+  return `${weather.value.region} ${current.temperature_c}°，${current.condition}，${current.wind_text}。${weather.value.advice}`
+})
+
+async function loadWeather(region) {
+  const seq = ++weatherSeq
+  weatherStatus.value = 'loading'
+  weather.value = null
+  weatherError.value = ''
+  try {
+    const response = await axios.get('/api/weather', { params: { region }, timeout: 12000 })
+    if (seq !== weatherSeq) return
+    const payload = response.data?.data
+    if (!payload?.current || !Array.isArray(payload.daily) || !payload.daily.length) {
+      throw new Error('empty')
+    }
+    weather.value = payload
+    weatherStatus.value = 'ready'
+  } catch (err) {
+    if (seq !== weatherSeq) return
+    const detail = err?.response?.data?.detail
+    weatherError.value = typeof detail === 'string' && detail
+      ? detail
+      : `暂时获取不到${region}的实况气象，请稍后再试。`
+    weather.value = null
+    weatherStatus.value = 'error'
+  }
+}
 
 const alerts = [
   { id:1, title:'信阳稻瘟病高风险预警', desc:'信阳地区稻瘟病发病率上升至42%，建议立即喷施三环唑。', level:'high', levelText:'紧急', time:'10分钟前' },
@@ -375,6 +427,8 @@ const trendDemo = computed(() => {
   if (trendRegion.value !== '全省') return true
   return !['小麦', '玉米', '水稻'].every((crop) => Array.isArray(backendWeekly.value[crop]) && backendWeekly.value[crop].length)
 })
+
+watch(weatherRegion, (region) => { loadWeather(region) }, { immediate: true })
 
 onMounted(async () => {
   try {
@@ -632,7 +686,7 @@ const cropPieOpt = {
 .metric-card .sparkline { width: 100%; height: 24px; margin-bottom: 6px; }
 
 /* ---- 3列布局 ---- */
-.row-3col { display: grid; grid-template-columns: 1.6fr 280px 260px; gap: 14px; margin-bottom: 14px; }
+.row-3col { display: grid; grid-template-columns: 1.45fr 260px minmax(280px, 340px); gap: 14px; margin-bottom: 14px; }
 .chart-box { padding: 20px; }
 .crop-pie-box { padding: 20px; }
 .weather-box { padding: 20px; }
@@ -647,9 +701,16 @@ const cropPieOpt = {
 .wf-item { flex: 1; text-align: center; padding: 8px 4px; border-right: 1px solid var(--gray-100); }
 .wf-item:last-child { border-right: none; }
 .wf-day { font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px; }
-.wf-icon { font-size: 20px; margin-bottom: 4px; }
+.wf-icon { font-size: 12px; line-height: 1.35; min-height: 32px; margin-bottom: 4px; }
 .wf-high { font-size: 14px; font-weight: 700; color: var(--text-primary); }
 .wf-low { font-size: 12px; color: var(--text-tertiary); }
+.wf-precip { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+.weather-region { margin-top: 2px; }
+.weather-state { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.weather-error { color: #8C3A24; }
+.weather-badge-error { background: #F3E4DC; color: #8C3A24; }
+.weather-source { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-tertiary); }
+.weather-source a { color: #1F4A34; }
 .wc-advice {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 14px; background: var(--brand-50); border: 1px solid var(--brand-200);

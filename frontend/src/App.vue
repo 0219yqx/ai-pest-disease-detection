@@ -26,11 +26,6 @@
         </div>
       </div>
 
-      <p class="who">
-        <strong>张工</strong>
-        <span>河南省农技推广站</span>
-      </p>
-
       <nav class="side-nav">
         <router-link v-for="item in nav" :key="item.path" :to="item.path" class="side-link" active-class="is-on">
           <span class="nav-icon" v-html="item.icon"></span>
@@ -169,15 +164,7 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 .brand-name { font-family: var(--serif); font-size: 18px; letter-spacing: 0.04em; }
 .brand-sub { font-size: 12px; color: #CDBFA8; margin-top: 2px; }
-.who {
-  margin: 22px 0 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(243, 235, 221, 0.16);
-  display: flex; flex-direction: column; gap: 2px;
-  font-size: 14px; color: #CDBFA8;
-}
-.who strong { color: #F3EBDD; font-weight: 500; }
-.side-nav { display: flex; flex-direction: column; gap: 2px; }
+.side-nav { display: flex; flex-direction: column; gap: 2px; margin-top: 22px; }
 .side-link {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 8px;
